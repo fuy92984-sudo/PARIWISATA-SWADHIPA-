@@ -299,7 +299,7 @@ Keunggulan solusi terletak pada koneksi antarfungsi: hasil pencarian destinasi d
 - Dan juga kami di sini menggunakan ai untuk mencari informasi tentang pariwisata di lampung ada apa saja dan kami
   mengambil gambar-gambar pariwisata lampung dari pinterest
 
-- Kami pun menggunakan ai untuk membantu mencari eror pada web yang kami buat ini 
+- Kami pun menggunakan ai untuk mendebug apa yang sudah kamu buat 
 
 - Dan kami juga minta bantu ai untuk mencari referensi web pariwisata, sebelum kami menentukan model web nya    bagaimana
 
