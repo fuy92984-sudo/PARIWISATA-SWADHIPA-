@@ -11,6 +11,761 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/platform.css?v=19" />
+    <style>
+
+      .home-hero {
+        position: relative;
+        isolation: isolate;
+        min-height: min(720px, 76svh);
+        display: grid;
+        align-items: end;
+        overflow: hidden;
+        color: var(--platform-paper);
+        background: var(--platform-deep);
+      }
+
+      .home-hero__image,
+      .home-hero__scrim {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .home-hero__image {
+        object-fit: cover;
+        object-position: center 54%;
+        opacity: 0;
+        transform: scale(1.045);
+        transition: opacity 900ms ease, transform 7000ms ease;
+      }
+
+      .home-hero__image.is-active {
+        opacity: 1;
+        transform: scale(1.015);
+      }
+
+      .home-hero__scrim {
+        background: linear-gradient(90deg, rgba(7, 32, 43, 0.88) 0%, rgba(7, 32, 43, 0.58) 48%, rgba(7, 32, 43, 0.08) 100%);
+      }
+
+      .home-hero__content {
+        width: min(100% - 2 * var(--platform-gutter), var(--platform-max));
+        margin: 0 auto;
+        padding: clamp(4rem, 11vw, 9.5rem) 0 clamp(2rem, 6vw, 5rem);
+      }
+
+      .home-hero h1 {
+        max-width: 11ch;
+      }
+
+      .home-hero__copy {
+        max-width: 42rem;
+        margin-bottom: 1.5rem;
+        color: #fffefa;
+        font-size: clamp(1rem, 1.6vw, 1.2rem);
+      }
+
+      .hero-search {
+        width: min(100%, 760px);
+        display: flex;
+        gap: 0.6rem;
+        padding: 0.5rem;
+        border-radius: 7px;
+        background: #fffefa;
+        color: var(--platform-ink);
+      }
+
+      .hero-search__field {
+        min-width: 0;
+        flex: 1;
+        display: grid;
+        align-content: center;
+        padding-left: 0.6rem;
+      }
+
+      .hero-search__field label {
+        color: var(--platform-muted);
+        font-size: 0.73rem;
+        font-weight: 750;
+      }
+
+      .hero-search__field input {
+        width: 100%;
+        min-height: 32px;
+        border: 0;
+        outline-offset: 2px;
+        background: transparent;
+      }
+
+      .hero-search__field input:focus-visible {
+        outline: 2px solid var(--platform-teal);
+      }
+
+      .hero-search .button {
+        flex: 0 0 auto;
+      }
+
+      .home-features {
+        padding: clamp(2rem, 5vw, 4rem) 0;
+        border-bottom: 1px solid var(--platform-line);
+      }
+
+      .home-features__heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .home-features__heading h2 {
+        margin-bottom: 0;
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+      }
+
+      .feature-links {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-top: 1px solid var(--platform-line);
+      }
+
+      .feature-link {
+        min-height: 120px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1rem 1.1rem 1rem 0;
+        border-right: 1px solid var(--platform-line);
+        text-decoration: none;
+        transition: color 160ms ease, padding 160ms ease;
+      }
+
+      .feature-link:not(:first-child) {
+        padding-left: 1.1rem;
+      }
+
+      .feature-link:last-child {
+        border-right: 0;
+      }
+
+      .feature-link:hover {
+        padding-top: 0.7rem;
+        color: var(--platform-teal);
+      }
+
+      .feature-link__index {
+        color: var(--platform-teal);
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+
+      .feature-link__label {
+        font-family: var(--platform-display);
+        font-size: clamp(1.1rem, 2vw, 1.55rem);
+        line-height: 1.15;
+      }
+
+      .feature-link__hint {
+        color: var(--platform-muted);
+        font-size: 0.76rem;
+      }
+
+      .featured-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+        gap: clamp(1.5rem, 5vw, 4rem);
+        align-items: center;
+      }
+
+      .video-intro {
+        position: fixed;
+        z-index: 90;
+        inset: 0;
+        display: none;
+        overflow: hidden;
+        color: #fff;
+        background: var(--platform-deep);
+        isolation: isolate;
+        transition: opacity 650ms ease;
+      }
+
+      html[data-video-intro="pending"] .video-intro {
+        display: block;
+      }
+
+      .video-intro[hidden] {
+        display: none !important;
+      }
+
+      .video-intro__video,
+      .video-intro__scrim {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .video-intro__video {
+        z-index: 0;
+        object-fit: cover;
+        object-position: center;
+        cursor: pointer;
+      }
+
+      .video-intro__video:focus-visible {
+        outline: 3px solid var(--platform-gold);
+        outline-offset: -8px;
+        box-shadow: inset 0 0 0 6px var(--platform-deep);
+      }
+
+      .video-intro__scrim {
+        z-index: 1;
+        background:
+        linear-gradient(180deg, rgba(8, 43, 57, 0.3), transparent 34%),
+        linear-gradient(0deg, rgba(8, 43, 57, 0.74), transparent 46%);
+        pointer-events: none;
+      }
+
+      .video-intro__brand {
+        position: absolute;
+        z-index: 2;
+        bottom: clamp(4rem, 9svh, 6rem);
+        left: clamp(1.25rem, 5vw, 5.5rem);
+        max-width: min(38rem, calc(100vw - 2.5rem));
+        text-shadow: 0 2px 16px rgba(8, 43, 57, 0.5);
+        pointer-events: none;
+      }
+
+      .video-intro__title {
+        margin: 0;
+        font-size: clamp(0.75rem, 1vw, 0.9rem);
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        animation: video-intro-brand 900ms 220ms ease-out both;
+      }
+
+      .video-intro__tagline {
+        max-width: 20ch;
+        margin: 0.55rem 0 0;
+        font-family: var(--platform-display);
+        font-size: clamp(1.55rem, 4vw, 3.8rem);
+        line-height: 1;
+        letter-spacing: -0.04em;
+        animation: video-intro-brand 900ms 420ms ease-out both;
+      }
+
+      .video-intro__status {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .video-intro__progress {
+        position: absolute;
+        z-index: 2;
+        right: clamp(1.25rem, 5vw, 5.5rem);
+        bottom: max(1.5rem, env(safe-area-inset-bottom));
+        left: clamp(1.25rem, 5vw, 5.5rem);
+        height: 2px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.42);
+        pointer-events: none;
+      }
+
+      .video-intro__progress span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--platform-gold);
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+
+      .video-intro::after {
+        position: absolute;
+        z-index: 4;
+        inset: 0;
+        background: #000;
+        content: "";
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 500ms ease;
+      }
+
+      .video-intro.is-blackout::after {
+        opacity: 1;
+      }
+
+      .video-intro.is-leaving {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      @keyframes video-intro-brand {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 559px) {
+        .video-intro__brand {
+          bottom: 3.75rem;
+          max-width: calc(100vw - 2.5rem);
+        }
+
+        .video-intro__title {
+          font-size: 1rem;
+          letter-spacing: 0.12em;
+        }
+
+        .video-intro__tagline {
+          max-width: 14ch;
+          line-height: 1.08;
+        }
+
+        .video-intro__progress {
+          right: 1.25rem;
+          bottom: max(1.25rem, env(safe-area-inset-bottom));
+          left: 1.25rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .video-intro,
+        .video-intro::after {
+          transition: none;
+        }
+
+        .video-intro__title,
+        .video-intro__tagline {
+          animation: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .featured-grid {
+          grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
+        }
+      }
+
+      @media (max-width: 680px) {
+        .home-hero {
+          min-height: min(610px, 72svh);
+          align-items: center;
+        }
+
+        .home-hero__image {
+          object-position: 57% center;
+        }
+
+        .home-hero__scrim {
+          background: linear-gradient(90deg, rgba(7, 32, 43, 0.82), rgba(7, 32, 43, 0.32));
+        }
+
+        .home-hero__content {
+          padding-block: 3.5rem;
+        }
+
+        .home-hero h1 {
+          max-width: 10ch;
+          font-size: clamp(2.6rem, 11vw, 4.2rem);
+        }
+
+        .home-hero__copy {
+          max-width: 34ch;
+          font-size: 0.92rem;
+        }
+
+        .hero-search {
+          align-items: stretch;
+          flex-direction: column;
+          padding: 0.7rem;
+        }
+
+        .hero-search__field {
+          padding: 0 0.4rem;
+        }
+
+        .hero-search .button {
+          width: 100%;
+        }
+
+        .home-features {
+          padding-block: 1.7rem;
+        }
+
+        .home-features__heading {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 0.35rem;
+        }
+
+        .feature-links {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .feature-link {
+          min-height: 98px;
+          border-bottom: 1px solid var(--platform-line);
+        }
+
+        .feature-link:nth-child(2) {
+          border-right: 0;
+        }
+
+        .feature-link:nth-child(3) {
+          padding-left: 0;
+          border-bottom: 0;
+        }
+
+        .feature-link:nth-child(4) {
+          border-right: 0;
+          border-bottom: 0;
+        }
+
+        .featured-grid {
+          grid-template-columns: 1fr;
+          gap: 0.9rem;
+        }
+
+        .featured-grid .destination-card__image img {
+          aspect-ratio: 1.45;
+        }
+      }
+
+      .home-hero {
+        min-height: min(840px, calc(100svh - 76px));
+        align-items: stretch;
+      }
+
+      .home-hero__image {
+        object-position: center 57%;
+        transform: scale(1.015);
+      }
+
+      .home-hero__scrim {
+        background: linear-gradient(90deg, rgba(6, 32, 43, 0.88) 0%, rgba(6, 32, 43, 0.64) 44%, rgba(6, 32, 43, 0.13) 100%);
+      }
+
+      .home-hero__content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(160px, 0.28fr);
+        grid-template-rows: 1fr auto;
+        align-items: end;
+        column-gap: clamp(2rem, 7vw, 7rem);
+        padding-block: clamp(3rem, 7vw, 6.5rem) clamp(2.2rem, 4vw, 3.5rem);
+      }
+
+      .home-hero__main {
+        grid-column: 1;
+        align-self: center;
+        max-width: 940px;
+      }
+
+      .home-hero__eyebrow {
+        color: #f4c76d;
+      }
+
+      .home-hero h1 {
+        max-width: none;
+        margin-bottom: 1.25rem;
+        font-size: clamp(3.5rem, 5.9vw, 6.6rem);
+        letter-spacing: -0.035em;
+        line-height: 0.96;
+      }
+
+      .home-hero h1 span {
+        display: block;
+      }
+
+      .home-hero__copy {
+        max-width: 48ch;
+        margin-bottom: 0;
+        color: rgba(255, 254, 250, 0.9);
+        font-size: clamp(1rem, 1.4vw, 1.18rem);
+      }
+
+      .home-hero__caption {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: end;
+        display: grid;
+        gap: 0.28rem;
+        margin-bottom: clamp(2.5rem, 6vw, 5rem);
+        padding-left: 1rem;
+        border-left: 1px solid var(--platform-gold);
+        color: var(--platform-paper);
+        text-decoration: none;
+      }
+
+      .home-hero__caption-index {
+        color: #f4c76d;
+        font-size: 0.63rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+
+      .home-hero__caption strong {
+        font-family: var(--platform-display);
+        font-size: 1.35rem;
+        font-weight: 500;
+      }
+
+      .home-hero__caption > span:last-child {
+        color: rgba(255, 254, 250, 0.78);
+        font-size: 0.77rem;
+      }
+
+      .hero-search {
+        grid-column: 1;
+        grid-row: 2;
+        width: min(100%, 710px);
+        margin-top: 2rem;
+        padding: 0.55rem 0.6rem 0.55rem 1rem;
+        border: 1px solid rgba(255, 254, 250, 0.72);
+        border-radius: 5px;
+        box-shadow: 0 16px 40px rgba(4, 24, 33, 0.16);
+      }
+
+      .hero-search .button {
+        min-width: 148px;
+      }
+
+      .home-features {
+        padding-block: clamp(2.5rem, 5vw, 4.8rem);
+      }
+
+      .home-features__heading {
+        margin-bottom: 1.8rem;
+      }
+
+      .feature-links {
+        border-bottom: 1px solid var(--platform-line);
+      }
+
+      .feature-link {
+        min-height: 142px;
+        padding-block: 1.1rem 1.3rem;
+      }
+
+      .feature-link__label {
+        max-width: 14ch;
+        font-size: clamp(1.25rem, 1.7vw, 1.65rem);
+      }
+
+      .featured-grid {
+        gap: clamp(1.5rem, 5vw, 5rem);
+      }
+
+      .featured-grid > .destination-card .destination-card__image img {
+        aspect-ratio: 1.32;
+      }
+
+      .home-trending .destination-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1rem, 2.3vw, 2rem);
+      }
+
+      .home-trending .destination-card__image img {
+        aspect-ratio: 1.5;
+      }
+
+      .home-trending .destination-card__body {
+        padding-top: 0.75rem;
+      }
+
+      @media (max-width: 900px) {
+        .home-hero__content {
+          grid-template-columns: minmax(0, 1fr) minmax(130px, 0.3fr);
+          column-gap: 2rem;
+        }
+
+        .home-hero h1 {
+          font-size: clamp(3.3rem, 8vw, 6rem);
+        }
+      }
+
+      @media (max-width: 680px) {
+        .home-hero {
+          min-height: min(700px, calc(100svh - 64px));
+        }
+
+        .home-hero__scrim {
+          background: linear-gradient(180deg, rgba(6, 32, 43, 0.2) 0%, rgba(6, 32, 43, 0.54) 36%, rgba(6, 32, 43, 0.9) 100%);
+        }
+
+        .home-hero__content {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: 1fr auto auto;
+          gap: 0.85rem;
+          padding-block: 2.6rem 1.6rem;
+        }
+
+        .home-hero__main {
+          grid-column: 1;
+          align-self: end;
+        }
+
+        .home-hero h1 {
+          max-width: 13ch;
+          margin-bottom: 0.85rem;
+          font-size: clamp(3rem, 12.5vw, 4.55rem);
+          letter-spacing: -0.035em;
+          line-height: 0.96;
+        }
+
+        .home-hero__copy {
+          max-width: 34ch;
+          font-size: 0.9rem;
+        }
+
+        .home-hero__caption {
+          grid-column: 1;
+          grid-row: 2;
+          gap: 0.05rem;
+          margin: 0.2rem 0 0;
+          padding-left: 0.7rem;
+        }
+
+        .home-hero__caption-index {
+          display: block;
+          font-size: 0.56rem;
+        }
+
+        .home-hero__caption strong {
+          font-size: 1rem;
+        }
+
+        .home-hero__caption > span:last-child {
+          font-size: 0.67rem;
+        }
+
+        .hero-search {
+          grid-column: 1;
+          grid-row: 3;
+          margin-top: 0.3rem;
+          padding: 0.6rem;
+          box-shadow: 0 10px 24px rgba(4, 24, 33, 0.18);
+        }
+
+        .hero-search__field {
+          padding: 0 0.45rem;
+        }
+
+        .hero-search .button {
+          width: 100%;
+        }
+
+        .feature-link {
+          min-height: 112px;
+        }
+
+        .home-trending .destination-grid {
+          grid-template-columns: 1fr;
+          gap: 1.2rem;
+        }
+
+        .home-trending .destination-card--compact {
+          grid-template-columns: 112px minmax(0, 1fr);
+          gap: 0.85rem;
+        }
+
+        .home-trending .destination-card--compact .destination-card__image img {
+          min-height: 128px;
+          aspect-ratio: auto;
+        }
+
+        .home-trending .destination-card--compact .destination-card__body {
+          padding: 0.15rem 0 0;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .home-hero__caption {
+          gap: 0.08rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .home-hero__image,
+        .home-hero__image.is-active {
+          transform: none;
+          transition: none;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .home-hero__caption {
+          grid-template-columns: minmax(0, 1fr);
+          align-items: start;
+        }
+      }
+
+      .platform-header--over-hero {
+        margin-bottom: calc(-76px - 0.75rem);
+      }
+
+      @media (max-width: 680px) {
+        .platform-header--over-hero {
+          margin-bottom: calc(-64px - 0.5rem);
+        }
+      }
+
+      .platform-header--over-hero.is-over-hero .platform-brand__name,
+      .platform-header--over-hero.is-over-hero .desktop-nav a,
+      .platform-header--over-hero.is-over-hero .header-action {
+        color: #fff;
+        text-shadow: 0 1px 5px rgba(6, 32, 43, 0.72), 0 0 1px rgba(6, 32, 43, 0.9);
+      }
+
+      .platform-header--over-hero.is-over-hero .platform-brand__tag {
+        color: rgba(255, 255, 255, 0.88);
+        text-shadow: 0 1px 4px rgba(6, 32, 43, 0.72), 0 0 1px rgba(6, 32, 43, 0.9);
+      }
+
+      .platform-header--over-hero.is-over-hero .header-action {
+        border-color: rgba(255, 255, 255, 0.62);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .platform-header--over-hero.is-over-hero .header-action:hover {
+        border-color: rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.24);
+      }
+
+      .platform-header--over-hero.is-scrolled:not(.is-over-hero) .platform-brand__name,
+      .platform-header--over-hero.is-scrolled:not(.is-over-hero) .desktop-nav a,
+      .platform-header--over-hero.is-scrolled:not(.is-over-hero) .header-action {
+        color: var(--platform-ink);
+        text-shadow: none;
+      }
+
+      .platform-header--over-hero.is-scrolled:not(.is-over-hero) .platform-brand__tag {
+        color: var(--platform-muted);
+        text-shadow: none;
+      }
+
+      .platform-header--over-hero.is-scrolled:not(.is-over-hero) .header-action {
+        border-color: rgba(16, 60, 82, 0.42);
+        background: rgba(255, 255, 255, 0.14);
+      }
+</style>
     <script>
       document.documentElement.classList.add("js");
       (function () {
@@ -165,14 +920,239 @@
     </footer>
     <script src="assets/js/destination-data.js" defer></script>
     <script src="assets/js/data.js" defer></script>
-    <script src="assets/js/core.js" defer></script>
     <script src="assets/js/platform-data.js?v=3" defer></script>
-    <script src="assets/js/platform.js?v=7" defer></script>
+    <script src="assets/js/platform-shared.js" defer></script>
     <script src="assets/js/platform-motion.js" defer></script>
-    <script src="assets/js/features/video-intro.js?v=3" defer></script>
     <script>
-      window.addEventListener("DOMContentLoaded", function () {
-        window.EL_APP.initVideoIntro();
+      document.addEventListener("DOMContentLoaded", function () {
+        var platform = window.EL_PLATFORM;
+        if (!platform) throw new Error("Explore Lampung platform helpers did not load.");
+        var data = platform.data;
+        platform.initHeader();
+
+        function renderDestinationCard(item, compact) {
+          var href = item.href;
+          return (
+            '<article class="destination-card' + (compact ? " destination-card--compact" : "") + '">' +
+              '<a class="destination-card__image" href="' + platform.escapeHtml(href) + '">' +
+                '<img src="' + platform.escapeHtml(item.image) + '" width="900" height="650" alt="' + platform.escapeHtml(item.alt) + '"' +
+                  (compact ? ' loading="lazy"' : ' fetchpriority="high"') + ' decoding="async">' +
+              '</a>' +
+              '<div class="destination-card__body">' +
+                '<p class="eyebrow">' + platform.escapeHtml(item.category) + '</p>' +
+                '<h3><a href="' + platform.escapeHtml(href) + '">' + platform.escapeHtml(item.name) + '</a></h3>' +
+                '<p class="destination-card__location">' + platform.escapeHtml(item.location) + ', Lampung</p>' +
+                '<a class="text-link" href="' + platform.escapeHtml(href) + '">Open destination guide</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }
+
+        function initHomeCarousel() {
+          var hero = document.querySelector(".home-hero");
+          var images = hero ? hero.querySelectorAll(".home-hero__image") : [];
+          var caption = hero && hero.querySelector(".home-hero__caption");
+          var indexLabel = caption && caption.querySelector(".home-hero__caption-index");
+          var nameLabel = caption && caption.querySelector("strong");
+          var locationLabel = caption && caption.querySelector(".home-hero__caption-location");
+          var destinations = data.destinations;
+          var currentIndex = destinations.findIndex(function (item) { return item.id === "pahawang"; });
+          var activeLayer = Array.prototype.findIndex.call(images, function (image) {
+            return image.classList.contains("is-active");
+          });
+          if (images.length !== 2 || !caption || !indexLabel || !nameLabel || !locationLabel || destinations.length < 2 || currentIndex < 0) return;
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          if (activeLayer < 0) activeLayer = 0;
+          var timer = 0;
+
+          function scheduleAdvance() {
+            window.clearTimeout(timer);
+            if (!document.hidden) timer = window.setTimeout(advance, 7000);
+          }
+
+          function advance() {
+            timer = 0;
+            if (document.hidden) return;
+            var nextIndex = (currentIndex + 1) % destinations.length;
+            var destination = destinations[nextIndex];
+            var preload = new Image();
+            preload.onload = function () {
+              if (document.hidden) {
+                scheduleAdvance();
+                return;
+              }
+              var outgoing = images[activeLayer];
+              var incomingLayer = activeLayer === 0 ? 1 : 0;
+              var incoming = images[incomingLayer];
+              incoming.src = preload.src;
+              incoming.alt = destination.alt;
+              incoming.removeAttribute("aria-hidden");
+              window.requestAnimationFrame(function () {
+                if (document.hidden) {
+                  scheduleAdvance();
+                  return;
+                }
+                incoming.classList.add("is-active");
+                outgoing.classList.remove("is-active");
+                outgoing.alt = "";
+                outgoing.setAttribute("aria-hidden", "true");
+                activeLayer = incomingLayer;
+                currentIndex = nextIndex;
+                caption.href = destination.href;
+                indexLabel.textContent = String(nextIndex + 1).padStart(2, "0") + " / " +
+                  String(destinations.length).padStart(2, "0") + " · FEATURED PLACE";
+                nameLabel.textContent = destination.name;
+                locationLabel.textContent = /lampung/i.test(destination.location)
+                  ? destination.location
+                  : destination.location + ", Lampung";
+                scheduleAdvance();
+              });
+            };
+            preload.onerror = function () {
+              console.error("Could not load destination image: " + destination.image);
+              currentIndex = nextIndex;
+              scheduleAdvance();
+            };
+            preload.src = destination.image;
+          }
+
+          document.addEventListener("visibilitychange", function () {
+            if (document.hidden) {
+              window.clearTimeout(timer);
+              timer = 0;
+            } else {
+              scheduleAdvance();
+            }
+          });
+          scheduleAdvance();
+        }
+
+        var homeSearch = document.getElementById("home-search");
+        homeSearch.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var query = new FormData(homeSearch).get("q");
+          window.location.href = "explore/index.html?q=" + encodeURIComponent(String(query || "").trim());
+        });
+        var featured = document.getElementById("home-featured");
+        var pahawang = platform.getDestination("pahawang");
+        if (featured && pahawang) featured.innerHTML = renderDestinationCard(pahawang, false);
+        initHomeCarousel();
+        document.getElementById("home-trending").innerHTML = ["kiluan", "way-kambas", "siger"]
+          .map(function (id) { return renderDestinationCard(platform.getDestination(id), true); })
+          .join("");
+
+        function initVideoIntro() {
+          var intro = document.getElementById("video-intro");
+          if (!intro) return;
+          if (document.documentElement.dataset.videoIntro !== "pending") {
+            intro.hidden = true;
+            return;
+          }
+          var video = intro.querySelector(".video-intro__video");
+          var status = intro.querySelector(".video-intro__status");
+          var progress = intro.querySelector(".video-intro__progress span");
+          var closing = false;
+          var fallbackTimer = 0;
+          document.body.style.overflow = "hidden";
+
+          function markSeen() {
+            try {
+              window.sessionStorage.setItem("explore-lampung:video-intro-seen", "1");
+            } catch (error) {
+              if (window.console && console.warn) console.warn("Explore Lampung: intro session state could not be saved", error);
+            }
+          }
+
+          function finishClose() {
+            intro.classList.add("is-leaving");
+            window.setTimeout(function () {
+              intro.hidden = true;
+              intro.classList.remove("is-leaving", "is-blackout");
+              document.documentElement.removeAttribute("data-video-intro");
+              document.body.style.overflow = "";
+            }, 650);
+          }
+
+          function closeIntro(remember, blackout) {
+            if (closing) return;
+            closing = true;
+            window.clearTimeout(fallbackTimer);
+            document.removeEventListener("keydown", onKeydown);
+            video.removeEventListener("click", enableSound);
+            video.removeEventListener("keydown", onVideoKeydown);
+            if (!video.ended && !video.paused) video.pause();
+            if (remember !== false) markSeen();
+            if (blackout) {
+              intro.classList.add("is-blackout");
+              window.setTimeout(finishClose, 900);
+            } else {
+              finishClose();
+            }
+          }
+
+          function reportPlaybackError(message, error) {
+            if (error && error.name === "AbortError") return;
+            if (window.console && console.error) console.error(message, error);
+          }
+
+          function enableSound() {
+            if (closing) return;
+            video.muted = false;
+            status.textContent = "Sound on";
+            if (video.paused) {
+              var playback = video.play();
+              if (playback && typeof playback.then === "function") {
+                playback.catch(function (error) {
+                  if (closing) return;
+                  video.muted = true;
+                  status.textContent = "Video could not start. Tap to try again.";
+                  reportPlaybackError("Explore Lampung: intro video failed to start", error);
+                });
+              }
+            }
+          }
+
+          function onVideoKeydown(event) {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            event.preventDefault();
+            enableSound();
+          }
+
+          function onKeydown(event) {
+            if (event.key === "Escape" && !intro.hidden) closeIntro(true, false);
+          }
+
+          video.muted = true;
+          video.playsInline = true;
+          video.preload = "auto";
+          document.addEventListener("keydown", onKeydown);
+          video.addEventListener("click", enableSound);
+          video.addEventListener("keydown", onVideoKeydown);
+          video.addEventListener("playing", function () { window.clearTimeout(fallbackTimer); });
+          video.addEventListener("timeupdate", function () {
+            if (!progress || !Number.isFinite(video.duration) || video.duration <= 0) return;
+            var fraction = Math.min(1, Math.max(0, video.currentTime / video.duration));
+            progress.style.transform = "scaleX(" + fraction + ")";
+          });
+          video.addEventListener("ended", function () { closeIntro(true, true); });
+          video.addEventListener("error", function () {
+            if (closing) return;
+            status.textContent = "Intro video could not load. Continuing to the homepage.";
+            reportPlaybackError("Explore Lampung: intro video could not load", video.error);
+            closeIntro(true, true);
+          });
+          var playback = video.play();
+          if (playback && typeof playback.then === "function") {
+            playback.catch(function (error) {
+              if (closing) return;
+              status.textContent = "Tap the video to start with sound.";
+              reportPlaybackError("Explore Lampung: autoplay failed", error);
+            });
+          }
+          fallbackTimer = window.setTimeout(function () { closeIntro(true, true); }, 10000);
+        }
+
+        initVideoIntro();
       });
     </script>
   </body>

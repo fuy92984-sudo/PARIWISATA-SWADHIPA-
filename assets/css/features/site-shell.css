@@ -343,7 +343,6 @@
   color: var(--teal);
 }
 
-/* ---------- Hero: video background ---------- */
 
 .hero {
   position: relative;
@@ -477,7 +476,6 @@
   }
 }
 
-/* ---------- Search dock ---------- */
 
 .search-section {
   padding-block: var(--s-5);
@@ -529,7 +527,6 @@
   }
 }
 
-/* ---------- Section shell ---------- */
 
 .section {
   padding-block: var(--s-8);
@@ -573,7 +570,6 @@
   color: var(--ink-soft);
 }
 
-/* Header row: title left, filters right. Deliberately not a centred stack. */
 .section__row {
   display: grid;
   gap: var(--s-4);

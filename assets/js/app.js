@@ -6,8 +6,6 @@
 
   function boot() {
     [
-      app.initVideoIntro,
-      app.initHeroBackground,
       app.initReveal,
       app.initHeader,
       app.initMobileNav,
@@ -15,11 +13,6 @@
       app.initFeatureNavigation,
       app.initMedia,
       app.initFilterChips,
-      app.initSearch,
-      app.initDialogs,
-      app.initConsult,
-      app.initCredits,
-      app.initPortal,
     ].forEach(function (step) {
       if (typeof step !== "function") return;
       try {

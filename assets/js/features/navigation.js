@@ -12,7 +12,6 @@
   var formatDate = app.formatDate;
   var todayISO = app.todayISO;
 
-  /* Header */
 
   function initHeader() {
     var header = $("#site-header") || $(".destination-header");
@@ -33,7 +32,6 @@
     window.addEventListener("scroll", apply, { passive: true });
   }
 
-  /* Mobile navigation */
 
   function initMobileNav() {
     var toggle = $("#menu-toggle");
@@ -68,7 +66,6 @@
     });
   }
 
-  /* Destination dropdown */
 
   function initNavDropdown() {
     var drop = $("#nav-drop");

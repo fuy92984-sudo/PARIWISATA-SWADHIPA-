@@ -12,7 +12,6 @@
   var formatDate = app.formatDate;
   var todayISO = app.todayISO;
 
-  /* Image states and scroll reveal */
 
   function initMedia(root) {
     $$(".media img", root || doc).forEach(function (img) {

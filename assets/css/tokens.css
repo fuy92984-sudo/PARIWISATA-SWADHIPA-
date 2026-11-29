@@ -1,5 +1,4 @@
 :root {
-  /* Colour: two cores (sea, land), one neutral base, one accent (gold). */
   --ocean: #103c52;
   --ocean-deep: #0a2735;
   --teal: #167d80;
@@ -15,14 +14,12 @@
   --line-strong: rgba(16, 60, 82, 0.28);
   --line-light: rgba(250, 248, 241, 0.22);
 
-  /* Keep editorial surfaces crisp while controls have a softer edge. */
   --r-sm: 2px;
   --r-md: 5px;
   --r-button: 24px;
   --r-card: 12px;
   --r-pill: 999px;
 
-  /* Spacing scale, used at different levels so sections do not share one rhythm. */
   --s-1: 0.25rem;
   --s-2: 0.5rem;
   --s-3: 0.75rem;
@@ -128,7 +125,6 @@ a:hover {
   border-radius: var(--r-sm);
 }
 
-/* On the dark bands the ocean ring would disappear, so gold takes over. */
 .umkm :focus-visible,
 .site-footer :focus-visible,
 .cta-band :focus-visible,
@@ -149,7 +145,6 @@ button:focus-visible,
   border-radius: var(--r-button);
 }
 
-/* One base rule so every enabled control says it can be pressed. */
 a[href],
 button:not(:disabled),
 summary,

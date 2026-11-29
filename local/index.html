@@ -11,6 +11,80 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../assets/css/platform.css?v=9" />
+    <style>
+
+      .local-directory {
+        padding-bottom: 4rem;
+      }
+
+      .local-note {
+        margin: 0 0 1rem;
+        padding: 1rem;
+        border-left: 3px solid var(--platform-gold);
+        background: #f0eee6;
+      }
+
+      .local-note p {
+        margin: 0;
+        color: var(--platform-muted);
+        font-size: 0.83rem;
+      }
+
+      .local-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .local-card__notice {
+        margin: 0;
+        padding-top: 0.65rem;
+        border-top: 1px solid var(--platform-line);
+        color: var(--platform-ink) !important;
+        font-weight: 750;
+      }
+
+      .page-legal-note {
+        padding-block: 1rem;
+        border-top: 1px solid var(--platform-line);
+        color: var(--platform-muted);
+        font-size: 0.75rem;
+      }
+
+      @media (max-width: 900px) {
+        .local-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 680px) {
+        .local-grid {
+          grid-template-columns: 1fr;
+          gap: 0.85rem;
+        }
+
+        .local-note {
+          padding: 0.8rem;
+        }
+      }
+
+      .local-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: clamp(1rem, 2.4vw, 2rem);
+      }
+
+      .local-note {
+        border-left-width: 2px;
+        background: rgba(16, 60, 82, 0.045);
+      }
+
+      @media (max-width: 680px) {
+        .local-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+</style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -52,6 +126,52 @@
       <section class="experience-strip"><div class="page-width experience-strip__inner"><div><p class="eyebrow" style="color:#f4c76d">Plan with local context</p><h2>Leave room for the people behind the place.</h2><p>Your itinerary can highlight local food, stays, guides, and boat services to confirm directly before travel.</p></div><a class="button button--gold" href="../plan/index.html">Add a local-minded trip</a></div></section>
     </main>
     <footer class="platform-footer"><p>Seller identities and service availability are not listed until verified.</p><a href="../explore/index.html">Explore destinations</a></footer>
-    <script src="../assets/js/destination-data.js" defer></script><script src="../assets/js/data.js" defer></script><script src="../assets/js/platform-data.js?v=3" defer></script>        <script src="../assets/js/platform.js?v=5" defer></script><script src="../assets/js/platform-motion.js" defer></script>
+    <script src="../assets/js/destination-data.js" defer></script>
+    <script src="../assets/js/data.js" defer></script>
+    <script src="../assets/js/platform-data.js?v=3" defer></script>
+    <script src="../assets/js/platform-shared.js" defer></script>
+    <script src="../assets/js/platform-motion.js" defer></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var platform = window.EL_PLATFORM;
+        if (!platform) throw new Error("Explore Lampung platform helpers did not load.");
+        var data = platform.data;
+        var activeCategory = "All";
+        var filter = document.getElementById("local-filter");
+        var search = document.getElementById("local-search");
+        var list = document.getElementById("local-results");
+        var status = document.getElementById("local-result-count");
+        platform.initHeader();
+
+        function render() {
+          var query = search.value.trim().toLocaleLowerCase();
+          var visible = data.localProducts.filter(function (item) {
+            return (activeCategory === "All" || item.category === activeCategory) &&
+              (item.name + " " + item.category + " " + item.description).toLocaleLowerCase().indexOf(query) !== -1;
+          });
+          list.innerHTML = visible.length ? visible.map(function (item) {
+            return '<article class="local-card"><img src="../' + platform.escapeHtml(item.image) +
+              '" width="720" height="500" loading="lazy" decoding="async" alt="' + platform.escapeHtml(item.alt) + '">' +
+              '<div><p class="eyebrow">' + platform.escapeHtml(item.category) + '</p><h3>' + platform.escapeHtml(item.name) + '</h3>' +
+              '<p>' + platform.escapeHtml(item.description) + '</p><p class="local-card__notice">Seller details not yet verified</p></div></article>';
+          }).join("") : '<p class="empty-state">No product examples match that search. Verified seller profiles are not available yet.</p>';
+          status.textContent = visible.length
+            ? visible.length + " product categories shown. These are not verified seller listings."
+            : "No product categories match.";
+        }
+
+        filter.addEventListener("click", function (event) {
+          var button = event.target.closest("[data-local-category]");
+          if (!button) return;
+          activeCategory = button.dataset.localCategory;
+          Array.prototype.forEach.call(filter.querySelectorAll("[data-local-category]"), function (item) {
+            item.setAttribute("aria-pressed", item === button ? "true" : "false");
+          });
+          render();
+        });
+        search.addEventListener("input", render);
+        render();
+      });
+    </script>
   </body>
 </html>

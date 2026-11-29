@@ -11,6 +11,651 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../assets/css/platform.css?v=9" />
+    <style>
+
+      .itinerary-day label {
+        color: var(--platform-ink);
+        font-size: 0.82rem;
+        font-weight: 750;
+      }
+
+      .itinerary-day textarea,
+      .itinerary-add select {
+        width: 100%;
+        min-height: 48px;
+        padding: 0.68rem 0.8rem;
+        border: 1px solid rgba(16, 60, 82, 0.35);
+        border-radius: 4px;
+        background: #fffefa;
+      }
+
+      .itinerary-day textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+
+      .itinerary-day textarea::placeholder {
+        color: #526a76;
+        opacity: 1;
+      }
+
+      .journey-shell {
+        padding-bottom: clamp(3rem, 7vw, 6rem);
+      }
+
+      .journey-intro {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-bottom: 1.5rem;
+        padding: 1.4rem;
+        color: var(--platform-paper);
+        background: var(--platform-ink);
+      }
+
+      .journey-intro h2 {
+        margin-bottom: 0.35rem;
+        font-size: clamp(1.8rem, 3.5vw, 3rem);
+      }
+
+      .journey-intro p {
+        margin-bottom: 0;
+        color: #f4f3ec;
+      }
+
+      .wizard-progress {
+        min-width: 6.5rem;
+        color: var(--platform-gold);
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-align: right;
+      }
+
+      .wizard-step {
+        padding: clamp(1.2rem, 3vw, 2.1rem);
+        border: 1px solid var(--platform-line);
+        background: var(--platform-surface);
+      }
+
+      .wizard-step h2 {
+        font-size: clamp(1.65rem, 3vw, 2.5rem);
+      }
+
+      .choice-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.7rem;
+        margin: 1rem 0 1.5rem;
+      }
+
+      .choice-card {
+        position: relative;
+        min-height: 90px;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.7rem;
+        padding: 0.9rem;
+        border: 1px solid var(--platform-line);
+        background: var(--platform-paper);
+      }
+
+      .choice-card:has(input:checked) {
+        border-color: var(--platform-ink);
+        box-shadow: inset 0 0 0 1px var(--platform-ink);
+      }
+
+      .choice-card input {
+        width: 18px;
+        height: 18px;
+        margin: 0.15rem 0 0;
+        accent-color: var(--platform-teal);
+      }
+
+      .choice-card__text {
+        display: grid;
+      }
+
+      .choice-card__text strong {
+        line-height: 1.3;
+      }
+
+      .choice-card__text span {
+        margin-top: 0.2rem;
+        color: var(--platform-muted);
+        font-size: 0.75rem;
+      }
+
+      .wizard-actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.6rem;
+        margin-top: 1.2rem;
+      }
+
+      .preference-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .favorite-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.4rem;
+        margin-top: 0.5rem;
+      }
+
+      .favorite-option {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.45rem 0.55rem;
+        border: 1px solid var(--platform-line);
+        font-size: 0.76rem;
+      }
+
+      .favorite-option input {
+        width: 17px;
+        height: 17px;
+        accent-color: var(--platform-teal);
+      }
+
+      .itinerary-result {
+        margin-top: 2rem;
+        padding: clamp(1rem, 3vw, 2rem);
+        border: 1px solid var(--platform-line);
+        background: #f0eee6;
+      }
+
+      .itinerary-result__header {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .itinerary-result__header h2 {
+        font-size: clamp(1.7rem, 3vw, 2.7rem);
+      }
+
+      .itinerary-result__header p {
+        margin-bottom: 0;
+        color: var(--platform-muted);
+        font-size: 0.83rem;
+      }
+
+      .itinerary-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-block: 1rem;
+      }
+
+      .itinerary-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(250px, 0.72fr);
+        gap: 1.1rem;
+        align-items: start;
+      }
+
+      .itinerary-days {
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      .itinerary-day {
+        padding: 1rem;
+        border: 1px solid var(--platform-line);
+        background: var(--platform-surface);
+      }
+
+      .itinerary-day__heading {
+        display: flex;
+        align-items: baseline;
+        gap: 0.8rem;
+        margin-bottom: 0.6rem;
+      }
+
+      .itinerary-day__heading .eyebrow {
+        flex: 0 0 auto;
+        margin: 0;
+      }
+
+      .itinerary-day__heading h3 {
+        margin: 0;
+        font-size: 1.3rem;
+      }
+
+      .itinerary-stops {
+        display: grid;
+        gap: 0;
+        margin: 0 0 1rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .itinerary-stop {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr);
+        gap: 0.7rem;
+        padding: 0.8rem 0;
+        border-top: 1px solid var(--platform-line);
+      }
+
+      .itinerary-stop__number {
+        width: 1.8rem;
+        height: 1.8rem;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--platform-ink);
+        border-radius: 50%;
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .itinerary-stop__content {
+        min-width: 0;
+        display: grid;
+        gap: 0.25rem;
+      }
+
+      .itinerary-stop__content > span {
+        color: var(--platform-muted);
+        font-size: 0.76rem;
+      }
+
+      .itinerary-stop__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        margin-top: 0.25rem;
+      }
+
+      .itinerary-stop__actions button {
+        min-height: 40px;
+        padding: 0.4rem 0.55rem;
+        border: 1px solid var(--platform-line);
+        background: var(--platform-paper);
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+
+      .itinerary-stop__actions button:disabled {
+        opacity: 0.55;
+      }
+
+      .itinerary-add {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.45rem;
+        align-items: end;
+        margin-top: 0.8rem;
+      }
+
+      .itinerary-add label {
+        grid-column: 1 / -1;
+      }
+
+      .itinerary-side {
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      .itinerary-side__panel {
+        padding: 1rem;
+        border: 1px solid var(--platform-line);
+        background: var(--platform-surface);
+      }
+
+      .itinerary-side__panel h3 {
+        font-size: 1.2rem;
+      }
+
+      .trip-map-list {
+        display: grid;
+        gap: 0.35rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .trip-map-list li {
+        display: grid;
+        gap: 0.1rem;
+        padding: 0.45rem 0;
+        border-top: 1px solid var(--platform-line);
+      }
+
+      .trip-map-list li span {
+        color: var(--platform-muted);
+        font-size: 0.72rem;
+      }
+
+      .trip-map-list a {
+        font-weight: 750;
+      }
+
+      .local-connect-note {
+        padding: 1rem;
+        border-left: 3px solid var(--platform-gold);
+        background: #f0eee6;
+      }
+
+      .local-connect-note h3 {
+        font-size: 1.25rem;
+      }
+
+      .local-connect-note p {
+        margin-bottom: 0;
+        color: var(--platform-muted);
+        font-size: 0.83rem;
+      }
+
+      .saved-trips {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .saved-trips .form-field {
+        min-width: min(100%, 16rem);
+      }
+
+      @media (max-width: 900px) {
+        .choice-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .favorite-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 680px) {
+        .journey-intro {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 0.7rem;
+          padding: 1.1rem;
+        }
+
+        .wizard-progress {
+          text-align: left;
+        }
+
+        .wizard-step {
+          padding: 1rem;
+        }
+
+        .choice-grid,
+        .preference-grid {
+          grid-template-columns: 1fr;
+          gap: 0.55rem;
+        }
+
+        .choice-card {
+          min-height: 68px;
+          align-items: center;
+        }
+
+        .choice-card input {
+          flex: 0 0 auto;
+        }
+
+        .favorite-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .wizard-actions {
+          position: sticky;
+          bottom: calc(72px + env(safe-area-inset-bottom));
+          z-index: 4;
+          padding: 0.5rem 0;
+          background: var(--platform-surface);
+        }
+
+        .wizard-actions .button {
+          min-width: 8rem;
+        }
+
+        .itinerary-result {
+          margin-top: 1rem;
+          padding: 0.8rem;
+        }
+
+        .itinerary-result__header {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .itinerary-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .itinerary-actions .button {
+          flex: 1 1 calc(50% - 0.5rem);
+        }
+
+        .saved-trips {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .saved-trips .button {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 370px) {
+        .itinerary-stop__actions button {
+          font-size: 0.67rem;
+        }
+      }
+
+      @media print {
+        .journey-intro,
+        .wizard-step,
+        .itinerary-actions,
+        .itinerary-add,
+        .itinerary-stop__actions,
+        .itinerary-side__panel:last-child {
+          display: none !important;
+        }
+
+        .itinerary-result {
+          display: block !important;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          background: #fff;
+        }
+
+        .itinerary-layout {
+          display: block;
+        }
+
+        .itinerary-day,
+        .itinerary-side__panel {
+          break-inside: avoid;
+          border-color: #999;
+        }
+      }
+
+      .journey-intro {
+        position: relative;
+        min-height: 245px;
+        align-items: end;
+        overflow: hidden;
+        padding: clamp(1.4rem, 4vw, 3rem);
+        background-color: var(--platform-deep);
+        background-image: linear-gradient(90deg, rgba(8, 43, 57, 0.96) 0%, rgba(8, 43, 57, 0.72) 58%, rgba(8, 43, 57, 0.38) 100%), url("../assets/img/way-kambas-senja.jpg");
+        background-position: center 42%;
+        background-size: cover;
+      }
+
+      .journey-intro h2 {
+        max-width: 22ch;
+      }
+
+      .wizard-progress {
+        position: relative;
+        min-width: 8rem;
+        padding-bottom: 0.75rem;
+        text-align: left;
+      }
+
+      .wizard-progress::before,
+      .wizard-progress::after {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        content: "";
+      }
+
+      .wizard-progress::before {
+        width: 100%;
+        background: rgba(255, 254, 250, 0.35);
+      }
+
+      .wizard-progress::after {
+        width: 25%;
+        background: var(--platform-gold);
+        transition: width 260ms ease;
+      }
+
+      .wizard-progress[aria-valuenow="2"]::after {
+        width: 50%;
+      }
+
+      .wizard-progress[aria-valuenow="3"]::after {
+        width: 75%;
+      }
+
+      .wizard-progress[aria-valuenow="4"]::after {
+        width: 100%;
+      }
+
+      .wizard-step {
+        min-height: 410px;
+        padding: clamp(1.2rem, 3.4vw, 2.8rem);
+        border: 0;
+        border-bottom: 1px solid var(--platform-line);
+        background: transparent;
+        animation: wizard-enter 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+      }
+
+      @keyframes wizard-enter {
+        from {
+          opacity: 0; clip-path: inset(0 0 8% 0); transform: translateY(16px);
+        }
+
+        to {
+          opacity: 1; clip-path: inset(0); transform: translateY(0);
+        }
+      }
+
+      .choice-card {
+        min-height: 108px;
+        align-items: flex-start;
+        padding: 1.1rem;
+        border-color: rgba(16, 60, 82, 0.16);
+        background: var(--platform-surface);
+        transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+      }
+
+      .choice-card:hover {
+        border-color: var(--platform-teal);
+        transform: translateY(-2px);
+      }
+
+      .choice-card:has(input:checked) {
+        border-color: var(--platform-teal);
+        box-shadow: inset 0 0 0 1px var(--platform-teal);
+        background: #f1f5f1;
+      }
+
+      .itinerary-result {
+        border: 0;
+        border-top: 1px solid var(--platform-line);
+        background: transparent;
+      }
+
+      .itinerary-day {
+        border: 0;
+        border-top: 1px solid var(--platform-line);
+        background: transparent;
+      }
+
+      .itinerary-stop {
+        position: relative;
+      }
+
+      .itinerary-stop::before {
+        position: absolute;
+        top: 2.6rem;
+        bottom: -0.8rem;
+        left: 0.88rem;
+        width: 1px;
+        background: var(--platform-line);
+        content: "";
+      }
+
+      .itinerary-stop:last-child::before {
+        display: none;
+      }
+
+      @media (max-width: 680px) {
+        .journey-intro {
+          min-height: 215px;
+          align-items: flex-end;
+          flex-direction: row;
+          gap: 1rem;
+          padding: 1.25rem;
+          background-position: 58% center;
+        }
+
+        .journey-intro > div {
+          min-width: 0;
+        }
+
+        .journey-intro h2 {
+          font-size: clamp(1.7rem, 7vw, 2.35rem);
+        }
+
+        .wizard-progress {
+          min-width: 6rem;
+          flex: 0 0 auto;
+          font-size: 0.68rem;
+        }
+
+        .wizard-step {
+          min-height: 0;
+        }
+
+        .choice-card {
+          min-height: 72px;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .journey-intro {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .wizard-step {
+          animation: none;
+        }
+      }
+</style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -109,6 +754,341 @@
       </section>
     </main>
     <footer class="platform-footer"><p>Trip drafts are stored in this browser. No account is required.</p><a href="../explore/index.html">Browse destination guides</a></footer>
-    <script src="../assets/js/destination-data.js" defer></script><script src="../assets/js/data.js" defer></script><script src="../assets/js/platform-data.js?v=3" defer></script>        <script src="../assets/js/platform.js?v=5" defer></script><script src="../assets/js/platform-motion.js" defer></script>
+    <script src="../assets/js/destination-data.js" defer></script>
+    <script src="../assets/js/data.js" defer></script>
+    <script src="../assets/js/platform-data.js?v=3" defer></script>
+    <script src="../assets/js/platform-shared.js" defer></script>
+    <script src="../assets/js/platform-motion.js" defer></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var platform = window.EL_PLATFORM;
+        if (!platform) throw new Error("Explore Lampung platform helpers did not load.");
+        var data = platform.data;
+        var root = document.querySelector('[data-page="plan"]');
+        var tripKey = "explore-lampung:journey:v1";
+        var trip = null;
+        platform.initHeader();
+
+        function experienceFor(id) {
+          return data.experiences.find(function (item) { return item.id === id; });
+        }
+
+        function durationDays(value) {
+          if (value === "custom") {
+            var custom = Number(document.getElementById("custom-days").value);
+            return Math.max(1, Math.min(14, Math.floor(custom || 1)));
+          }
+          return Number(value) || 1;
+        }
+
+        function startTripBuilder() {
+          var steps = Array.prototype.slice.call(document.querySelectorAll("[data-wizard-step]"));
+          var progress = document.getElementById("wizard-progress");
+          var current = 1;
+
+          function showStep(next) {
+            current = next;
+            steps.forEach(function (step) {
+              var visible = Number(step.dataset.wizardStep) === current;
+              step.hidden = !visible;
+              step.setAttribute("aria-hidden", visible ? "false" : "true");
+            });
+            progress.textContent = "Step " + current + " of 4";
+            progress.setAttribute("aria-valuenow", String(current));
+            root.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+
+          root.addEventListener("click", function (event) {
+            var next = event.target.closest("[data-wizard-next]");
+            var back = event.target.closest("[data-wizard-back]");
+            if (next) {
+              if (current === 1 && !document.querySelector('input[name="experience"]:checked')) {
+                platform.setStatus(document.getElementById("wizard-status"), "Choose an experience to continue.", true);
+                return;
+              }
+              if (current === 2 && !document.querySelector('input[name="duration"]:checked')) {
+                platform.setStatus(document.getElementById("wizard-status"), "Choose a trip duration to continue.", true);
+                return;
+              }
+              platform.setStatus(document.getElementById("wizard-status"), "", false);
+              showStep(Math.min(4, current + 1));
+              return;
+            }
+            if (back) showStep(Math.max(1, current - 1));
+          });
+
+          showStep(1);
+          Array.prototype.forEach.call(document.querySelectorAll('input[name="duration"]'), function (radio) {
+            radio.addEventListener("change", function () {
+              document.getElementById("custom-days").disabled =
+                !document.querySelector('input[name="duration"][value="custom"]').checked;
+            });
+          });
+        }
+
+        function makeTrip() {
+          var experienceId = document.querySelector('input[name="experience"]:checked').value;
+          var durationValue = document.querySelector('input[name="duration"]:checked').value;
+          var days = durationDays(durationValue);
+          var favoriteIds = Array.prototype.map.call(
+            document.querySelectorAll('input[name="favorites"]:checked'),
+            function (input) { return input.value; }
+          );
+          var matches = data.destinations.filter(function (item) {
+            return item.experiences.indexOf(experienceId) !== -1 || favoriteIds.indexOf(item.id) !== -1;
+          });
+          matches.sort(function (a, b) {
+            var aFavorite = favoriteIds.indexOf(a.id) !== -1 ? 1 : 0;
+            var bFavorite = favoriteIds.indexOf(b.id) !== -1 ? 1 : 0;
+            return bFavorite - aFavorite;
+          });
+          var stops = matches.slice(0, Math.min(days * 2, matches.length));
+          if (stops.length === 0) stops = data.destinations.slice(0, 1);
+          var daysData = Array.from({ length: days }, function () { return { stops: [], note: "" }; });
+          stops.forEach(function (item, index) {
+            daysData[index % days].stops.push(item.id);
+          });
+          trip = {
+            id: String(Date.now()),
+            experience: experienceId,
+            experienceLabel: experienceFor(experienceId).label,
+            duration: days,
+            departure: document.getElementById("departure").value.trim(),
+            people: Math.floor(Math.max(1, Math.min(20, Number(document.getElementById("people").value) || 1))),
+            transport: document.getElementById("transport").value,
+            budget: document.getElementById("budget").value.trim(),
+            days: daysData,
+          };
+          renderTrip();
+          document.getElementById("itinerary-result").hidden = false;
+          document.getElementById("itinerary-result").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function renderTrip() {
+          var result = document.getElementById("itinerary-days");
+          if (!result || !trip) return;
+          var options = data.destinations.map(function (item) {
+            return '<option value="' + platform.escapeHtml(item.id) + '">' + platform.escapeHtml(item.name) + '</option>';
+          }).join("");
+          result.innerHTML = trip.days.map(function (day, dayIndex) {
+            var rows = day.stops.map(function (id, stopIndex) {
+              var item = platform.getDestination(id);
+              if (!item) return "";
+              var activity = item.activities && item.activities[0];
+              return (
+                '<li class="itinerary-stop" data-stop-id="' + platform.escapeHtml(id) + '">' +
+                  '<span class="itinerary-stop__number">' + (stopIndex + 1) + '</span>' +
+                  '<div class="itinerary-stop__content">' +
+                    '<a href="../destinations/' + platform.escapeHtml(item.slug) + '.html"><strong>' + platform.escapeHtml(item.name) + '</strong></a>' +
+                    '<span>' + platform.escapeHtml(item.location) + ' · ' + platform.escapeHtml(item.category) + '</span>' +
+                    (activity ? '<span>Activity idea: ' + platform.escapeHtml(activity.title) + '</span>' : "") +
+                    '<span>Visit duration: not available</span>' +
+                    '<div class="itinerary-stop__actions">' +
+                      '<button type="button" data-move="up" data-day="' + dayIndex + '" data-index="' + stopIndex + '" aria-label="Move ' + platform.escapeHtml(item.name) + ' earlier"' + (stopIndex === 0 ? " disabled" : "") + '>Move up</button>' +
+                      '<button type="button" data-move="down" data-day="' + dayIndex + '" data-index="' + stopIndex + '" aria-label="Move ' + platform.escapeHtml(item.name) + ' later"' + (stopIndex === day.stops.length - 1 ? " disabled" : "") + '>Move down</button>' +
+                      '<button type="button" data-remove-stop data-day="' + dayIndex + '" data-index="' + stopIndex + '">Remove</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</li>'
+              );
+            }).join("");
+            return (
+              '<section class="itinerary-day" aria-labelledby="day-title-' + dayIndex + '">' +
+                '<div class="itinerary-day__heading"><p class="eyebrow">Day ' + (dayIndex + 1) + '</p><h3 id="day-title-' + dayIndex + '">' + platform.escapeHtml(trip.experienceLabel) + '</h3></div>' +
+                (day.stops.length
+                  ? '<ol class="itinerary-stops">' + rows + '</ol>'
+                  : '<p class="empty-state">No destinations in this day yet. Add one below.</p>') +
+                '<div class="local-connect-note"><h3>Local experiences to look for</h3>' +
+                  '<p>Ask about local food, coffee, and crafts for this area. Current listings do not identify a seller, address, price, or availability.</p>' +
+                  '<p>Product ideas: ' + platform.escapeHtml(data.localProducts.map(function (item) { return item.name; }).join(" · ")) + '.</p>' +
+                  '<p>' + platform.escapeHtml(day.stops.map(function (id) { return platform.getDestination(id); }).filter(Boolean).map(function (item) { return item.localSupport || []; }).flat().join(" · ") || "No destination selected yet.") + '</p>' +
+                '</div>' +
+                '<label for="day-note-' + dayIndex + '">Notes for day ' + (dayIndex + 1) + '</label>' +
+                '<textarea id="day-note-' + dayIndex + '" data-day-note="' + dayIndex + '" rows="2" maxlength="500" placeholder="Add a personal note"></textarea>' +
+                '<div class="itinerary-add">' +
+                  '<label for="add-stop-' + dayIndex + '">Add a destination</label>' +
+                  '<select id="add-stop-' + dayIndex + '" data-add-select="' + dayIndex + '">' + options + '</select>' +
+                  '<button type="button" class="button button--small" data-add-stop="' + dayIndex + '">Add stop</button>' +
+                '</div>' +
+              '</section>'
+            );
+          }).join("");
+          trip.days.forEach(function (day, index) {
+            var note = document.querySelector('[data-day-note="' + index + '"]');
+            if (note) note.value = day.note || "";
+          });
+          var summary = document.getElementById("trip-summary");
+          summary.textContent = trip.duration + (trip.duration === 1 ? " day" : " days") +
+            " · " + trip.people + (trip.people === 1 ? " traveller" : " travellers") +
+            " · " + trip.transport + (trip.departure ? " · from " + trip.departure : "") +
+            (trip.budget ? " · Budget per person: IDR " + new Intl.NumberFormat("id-ID").format(Number(trip.budget)) : "");
+          renderTripMap();
+        }
+
+        function renderTripMap() {
+          var mapList = document.getElementById("trip-map-stops");
+          if (!trip) return;
+          mapList.innerHTML = trip.days.map(function (day, dayIndex) {
+            return day.stops.map(function (id, stopIndex) {
+              var item = platform.getDestination(id);
+              return item
+                ? '<li><span>Day ' + (dayIndex + 1) + ', stop ' + (stopIndex + 1) + '</span><a href="https://www.google.com/maps/search/?api=1&query=' +
+                  encodeURIComponent(item.name + ", Lampung") + '" target="_blank" rel="noopener noreferrer">' +
+                  platform.escapeHtml(item.name) + '</a></li>'
+                : "";
+            }).join("");
+          }).join("");
+          if (!mapList.innerHTML) mapList.innerHTML = '<li class="empty-state">Add a destination to show it here.</li>';
+        }
+
+        function isValidTrip(value) {
+          return Boolean(value && typeof value === "object" &&
+            Number.isInteger(value.duration) && value.duration >= 1 && value.duration <= 14 &&
+            Array.isArray(value.days) && value.days.length === value.duration &&
+            value.days.every(function (day) {
+              return day && Array.isArray(day.stops) &&
+                day.stops.every(function (id) { return Boolean(platform.getDestination(id)); });
+            }));
+        }
+
+        function updateSavedTrips(saved) {
+          var select = document.getElementById("saved-trip-select");
+          select.innerHTML = '<option value="">Choose a saved trip</option>' + saved.map(function (item) {
+            return '<option value="' + platform.escapeHtml(item.id) + '">' + platform.escapeHtml(item.experienceLabel || "Saved trip") + ' · ' +
+              platform.escapeHtml(item.duration) + (item.duration === 1 ? " day" : " days") + '</option>';
+          }).join("");
+        }
+
+        function shareTrip() {
+          var status = document.getElementById("trip-status");
+          if (!trip) {
+            platform.setStatus(status, "Build an itinerary before sharing it.", true);
+            return;
+          }
+          var url = new URL(window.location.href);
+          url.search = "";
+          url.searchParams.set("trip", JSON.stringify(trip));
+          var text = "My Lampung itinerary: " + trip.experienceLabel + ", " + trip.duration + (trip.duration === 1 ? " day." : " days.");
+          if (navigator.share) {
+            navigator.share({ title: "Lampung Journey Lab", text: text, url: url.toString() })
+              .then(function () { platform.setStatus(status, "Share sheet opened.", false); })
+              .catch(function (error) {
+                if (error.name !== "AbortError") platform.setStatus(status, "Sharing was not completed. Try copying the itinerary link.", true);
+              });
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url.toString())
+              .then(function () { platform.setStatus(status, "Itinerary link copied. Anyone opening it needs access to this site.", false); })
+              .catch(function () { window.prompt("Copy this itinerary link", url.toString()); });
+            return;
+          }
+          window.prompt("Copy this itinerary link", url.toString());
+        }
+
+        startTripBuilder();
+        document.getElementById("build-trip").addEventListener("click", makeTrip);
+        var shared = new URLSearchParams(window.location.search).get("trip");
+        if (shared) {
+          try {
+            trip = JSON.parse(shared);
+            if (!isValidTrip(trip)) throw new Error("Invalid itinerary");
+            renderTrip();
+            document.getElementById("itinerary-result").hidden = false;
+            platform.setStatus(document.getElementById("trip-status"), "Shared itinerary loaded. It is not saved until you choose Save trip.", false);
+          } catch (error) {
+            platform.setStatus(document.getElementById("trip-status"), "This shared itinerary could not be opened.", true);
+          }
+        }
+        var saved = platform.safeRead(tripKey, null, document.getElementById("trip-status"));
+        if (saved && saved.current && saved.current.days && !trip) {
+          document.getElementById("saved-trip-select").value = "";
+        }
+        var actions = document.getElementById("itinerary-result");
+        actions.addEventListener("click", function (event) {
+          var move = event.target.closest("[data-move]");
+          var remove = event.target.closest("[data-remove-stop]");
+          var add = event.target.closest("[data-add-stop]");
+          if (move) {
+            var list = trip.days[Number(move.dataset.day)].stops;
+            var from = Number(move.dataset.index);
+            var to = move.dataset.move === "up" ? from - 1 : from + 1;
+            if (to >= 0 && to < list.length) {
+              var value = list[from];
+              list[from] = list[to];
+              list[to] = value;
+              renderTrip();
+            }
+          }
+          if (remove) {
+            trip.days[Number(remove.dataset.day)].stops.splice(Number(remove.dataset.index), 1);
+            renderTrip();
+          }
+          if (add) {
+            var select = document.querySelector('[data-add-select="' + add.dataset.addStop + '"]');
+            var stops = trip.days[Number(add.dataset.addStop)].stops;
+            if (select && select.value && stops.indexOf(select.value) === -1) {
+              stops.push(select.value);
+              renderTrip();
+            }
+          }
+        });
+        actions.addEventListener("input", function (event) {
+          if (event.target.matches("[data-day-note]")) {
+            trip.days[Number(event.target.dataset.dayNote)].note = event.target.value;
+          }
+        });
+        document.getElementById("save-trip").addEventListener("click", function () {
+          if (!trip) return;
+          var stored = platform.safeRead(tripKey, { saved: [], current: null }, document.getElementById("trip-status"));
+          if (!stored || !Array.isArray(stored.saved)) stored = { saved: [], current: null };
+          stored.current = trip;
+          stored.saved = stored.saved.filter(function (item) { return item.id !== trip.id; });
+          stored.saved.unshift(trip);
+          platform.safeWrite(tripKey, stored, document.getElementById("trip-status"));
+          updateSavedTrips(stored.saved);
+        });
+        document.getElementById("load-trip").addEventListener("click", function () {
+          var stored = platform.safeRead(tripKey, { saved: [], current: null }, document.getElementById("trip-status"));
+          var selected = stored && Array.isArray(stored.saved) && stored.saved.find(function (item) {
+            return item.id === document.getElementById("saved-trip-select").value;
+          });
+          if (!selected) {
+            platform.setStatus(document.getElementById("trip-status"), "Choose a saved trip first.", true);
+            return;
+          }
+          trip = selected;
+          renderTrip();
+          document.getElementById("itinerary-result").hidden = false;
+          platform.setStatus(document.getElementById("trip-status"), "Saved trip opened.", false);
+        });
+        document.getElementById("share-trip").addEventListener("click", shareTrip);
+        document.getElementById("print-trip").addEventListener("click", function () { window.print(); });
+        document.getElementById("reset-trip").addEventListener("click", function () {
+          trip = null;
+          document.getElementById("itinerary-result").hidden = true;
+          document.querySelectorAll('input[name="experience"], input[name="duration"], input[name="favorites"]').forEach(function (input) {
+            input.checked = false;
+          });
+          document.getElementById("custom-days").value = "4";
+          document.getElementById("custom-days").disabled = true;
+          document.getElementById("departure").value = "";
+          document.getElementById("people").value = "1";
+          document.getElementById("transport").selectedIndex = 0;
+          document.getElementById("budget").value = "";
+          document.querySelectorAll("[data-wizard-step]").forEach(function (step) {
+            var visible = step.dataset.wizardStep === "1";
+            step.hidden = !visible;
+            step.setAttribute("aria-hidden", visible ? "false" : "true");
+          });
+          document.getElementById("wizard-progress").textContent = "Step 1 of 4";
+          document.getElementById("wizard-progress").setAttribute("aria-valuenow", "1");
+          platform.setStatus(document.getElementById("wizard-status"), "Itinerary reset. Saved trips remain on this device.", false);
+          root.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        var storedTrips = platform.safeRead(tripKey, { saved: [], current: null }, document.getElementById("trip-status"));
+        updateSavedTrips(storedTrips && Array.isArray(storedTrips.saved) ? storedTrips.saved : []);
+      });
+    </script>
   </body>
 </html>

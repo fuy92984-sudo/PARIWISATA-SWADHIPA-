@@ -100,8 +100,6 @@
   }
 }
 
-/* Scroll reveal: each target is observed once, then stays visible. */
-
 .js :where([data-reveal]) {
   opacity: 0;
   transform: translateY(14px);

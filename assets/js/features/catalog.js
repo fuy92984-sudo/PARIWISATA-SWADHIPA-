@@ -12,7 +12,6 @@
   var formatDate = app.formatDate;
   var todayISO = app.todayISO;
 
-  /* Catalogue filtering */
 
   function destCards() {
     return $$("[data-dest-card]");

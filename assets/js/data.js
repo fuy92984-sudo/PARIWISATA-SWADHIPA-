@@ -1,30 +1,18 @@
-/* Explore Lampung — content layer.
-   Everything detail-shaped lives here so the HTML stays a readable page and the
-   copy can be edited without touching markup.
-   Rules for this file:
-   - Facts about real places only. No invented numbers, ratings, or testimonials.
-   - Anything incomplete is marked as a placeholder and the UI says so. */
-
 window.EL_DATA = (function () {
   "use strict";
 
-  // Contact details were never supplied, so they stay empty and the UI shows a
-  // visible placeholder state instead of a phone number nobody answers.
   var SITE = {
     name: "Jelajah Lampung",
     tagline: "Temukan Pesona Lampung, Jelajahi Cerita di Setiap Perjalanan.",
-    whatsapp: null, // fill with e.g. "6281234567890" once the operator supplies it
-    email: null, // fill with e.g. "halo@explorelampung.id"
+    whatsapp: null,
+    email: null,
   };
 
   var DEST = window.EL_DESTINATIONS;
   if (!DEST) throw new Error("Explore Lampung destination data did not load.");
 
-  // No operator-verified packages, prices, or itineraries have been supplied.
   var PKG = {};
 
-  // No UMKM names or prices were supplied, so those fields stay null and the
-  // interface prints a labelled placeholder rather than an invented brand.
   var PROD = {
     kopi: {
       kind: "Produk UMKM",
@@ -94,8 +82,6 @@ window.EL_DATA = (function () {
     },
   };
 
-  // Articles carry no publication dates: none were supplied, and a made-up date
-  // is worse than no date. The UI shows a redaksi note instead.
   var ART = {
     "art-sigeh": {
       kind: "Artikel budaya",
@@ -149,9 +135,6 @@ window.EL_DATA = (function () {
     },
   };
 
-  // Event dates are NOT invented. Each entry names a recurring Lampung event and
-  // states plainly that the schedule is unconfirmed, so the reader knows to check
-  // with the organiser instead of trusting this page.
   var EVENTS = [
     {
       title: "Festival Krakatau",
@@ -179,9 +162,6 @@ window.EL_DATA = (function () {
     },
   ];
 
-  // Photo sources. Each file is a Wikimedia Commons upload with its own licence
-  // stated on its description page, so the credits link there instead of naming
-  // a licence assumed on the author's behalf.
   var CREDITS = [
     { subject: "Pulau Pahawang", file: "Pahawang Island, Indonesia.jpg" },
     { subject: "Pulau Pahawang, snorkeling", file: "Pahawang lampung.jpg" },

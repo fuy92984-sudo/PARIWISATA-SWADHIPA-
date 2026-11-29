@@ -277,7 +277,6 @@ dialog::backdrop {
   }
 }
 
-/* Dialog content blocks used by the detail renderer. */
 .detail__media {
   aspect-ratio: 16 / 9;
   margin-bottom: var(--s-5);
@@ -365,7 +364,6 @@ dialog::backdrop {
   margin-top: var(--s-5);
 }
 
-/* Forms: visible labels, 44px targets, inline validation text. */
 .field {
   display: flex;
   flex-direction: column;
@@ -450,7 +448,6 @@ dialog::backdrop {
   word-break: break-word;
 }
 
-/* Empty state for filtered catalogues. */
 .empty {
   padding: var(--s-7) var(--s-5);
   text-align: center;
