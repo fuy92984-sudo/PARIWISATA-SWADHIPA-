@@ -16,7 +16,6 @@
     }
 
     var video = app.$(".video-intro__video", intro);
-    var soundButton = app.$(".video-intro__sound", intro);
     var status = app.$(".video-intro__status", intro);
     var progress = app.$(".video-intro__progress span", intro);
     var closing = false;
@@ -46,8 +45,8 @@
       closing = true;
       window.clearTimeout(fallbackTimer);
       document.removeEventListener("keydown", onKeydown);
-      soundButton.removeEventListener("click", toggleSound);
-      soundButton.disabled = true;
+      video.removeEventListener("click", enableSound);
+      video.removeEventListener("keydown", onVideoKeydown);
       if (!video.ended && !video.paused) video.pause();
       if (remember !== false) markSeen();
 
@@ -59,23 +58,16 @@
       }
     }
 
-    function setSoundState(enabled, message) {
-      soundButton.setAttribute("aria-pressed", enabled ? "true" : "false");
-      soundButton.setAttribute("aria-label", enabled ? "Turn intro sound off" : "Turn intro sound on");
-      status.textContent = message || (enabled ? "Sound on" : "Tap anywhere to enable sound");
-    }
-
     function reportPlaybackError(message, error) {
       if (error && error.name === "AbortError") return;
       if (window.console && console.error) console.error(message, error);
     }
 
-    function toggleSound() {
+    function enableSound() {
       if (closing) return;
 
-      var enabled = video.muted;
-      video.muted = !enabled;
-      setSoundState(enabled);
+      video.muted = false;
+      status.textContent = "Sound on";
 
       if (video.paused) {
         var playback = video.play();
@@ -83,11 +75,17 @@
           playback.catch(function (error) {
             if (closing) return;
             video.muted = true;
-            setSoundState(false, "Video could not start. Tap to try again.");
+            status.textContent = "Video could not start. Tap to try again.";
             reportPlaybackError("Explore Lampung: intro video failed to start", error);
           });
         }
       }
+    }
+
+    function onVideoKeydown(event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      enableSound();
     }
 
     function onKeydown(event) {
@@ -97,10 +95,10 @@
     video.muted = true;
     video.playsInline = true;
     video.preload = "auto";
-    video.playbackRate = 0.75;
 
     document.addEventListener("keydown", onKeydown);
-    soundButton.addEventListener("click", toggleSound);
+    video.addEventListener("click", enableSound);
+    video.addEventListener("keydown", onVideoKeydown);
     video.addEventListener("playing", function () {
       window.clearTimeout(fallbackTimer);
     });
@@ -123,7 +121,7 @@
     if (playback && typeof playback.then === "function") {
       playback.catch(function (error) {
         if (closing) return;
-        status.textContent = "Tap anywhere to start the video with sound.";
+        status.textContent = "Tap the video to start with sound.";
         reportPlaybackError("Explore Lampung: autoplay failed", error);
       });
     }

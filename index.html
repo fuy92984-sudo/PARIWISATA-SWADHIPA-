@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/platform.css?v=15" />
+    <link rel="stylesheet" href="assets/css/platform.css?v=17" />
     <script>
       document.documentElement.classList.add("js");
       (function () {
@@ -27,23 +27,14 @@
   </head>
   <body>
     <section class="video-intro" id="video-intro">
-      <video class="video-intro__video" src="assets/videos/lampung-opening.mp4" width="2560" height="1440" muted playsinline preload="none" aria-hidden="true"></video>
+      <video class="video-intro__video" src="assets/videos/lampung-opening.mp4" width="2560" height="1440" muted playsinline preload="none" tabindex="0" aria-label="Lampung opening video" aria-describedby="video-intro-status"></video>
       <div class="video-intro__scrim" aria-hidden="true"></div>
       <div class="video-intro__brand" aria-hidden="true">
         <p class="video-intro__title">Explore Lampung</p>
         <p class="video-intro__tagline">A smart way to experience Lampung</p>
       </div>
-      <p class="video-intro__status" aria-live="polite" aria-atomic="true">Tap anywhere to enable sound</p>
+      <p class="video-intro__status" id="video-intro-status" aria-live="polite" aria-atomic="true">Tap the video to enable sound</p>
       <div class="video-intro__progress" aria-hidden="true"><span></span></div>
-      <button class="video-intro__sound" type="button" aria-label="Turn intro sound on" aria-pressed="false">
-        <span class="video-intro__sound-control" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" focusable="false">
-            <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" />
-            <path class="video-intro__sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" />
-            <path class="video-intro__sound-muted" d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" />
-          </svg>
-        </span>
-      </button>
     </section>
 
     <a class="skip-link" href="#main">Skip to content</a>
@@ -178,7 +169,7 @@
     <script src="assets/js/platform-data.js?v=3" defer></script>
     <script src="assets/js/platform.js?v=7" defer></script>
     <script src="assets/js/platform-motion.js" defer></script>
-    <script src="assets/js/features/video-intro.js?v=1" defer></script>
+    <script src="assets/js/features/video-intro.js?v=3" defer></script>
     <script>
       window.addEventListener("DOMContentLoaded", function () {
         window.EL_APP.initVideoIntro();

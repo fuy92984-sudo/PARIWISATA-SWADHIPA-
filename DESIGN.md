@@ -58,7 +58,7 @@ sits at 17px with 1.65 line height for a phone screen.
 ## Composition, feature by feature
 
 - **Navigation** — five separate feature routes, with a fixed five-item bottom bar on phones and horizontal navigation on wider screens. Destination guides use the same route set.
-- **Opening video** — the existing Lampung opening video plays once inline and muted, then a delayed black handoff leads into the homepage. Tapping the intro toggles sound without pausing or seeking the video; reduced-motion preferences skip the intro.
+- **Opening video** — the existing Lampung opening video plays once inline at its source speed and muted, then a delayed black handoff leads into the homepage. Tapping the video enables sound without pausing or seeking; there is no separate sound button. Reduced-motion preferences skip the intro.
 - **Homepage** — editorial hero, featured-place link, destination search, four direct feature links, one featured destination, a short recommendation set, and a concise footer.
 - **Explore** — asymmetric destination photography, category/search controls, short experience stories, and destination controls paired with Google Maps for location orientation.
 - **Journey Lab** — a photographic introduction leads into a four-step itinerary builder. The result remains editable; route order and travel times are not optimized or verified.
