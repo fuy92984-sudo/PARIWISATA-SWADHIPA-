@@ -6,7 +6,7 @@
 
   function boot() {
     [
-      app.initBrandIntro,
+      app.initVideoIntro,
       app.initHeroBackground,
       app.initReveal,
       app.initHeader,
