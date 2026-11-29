@@ -10,27 +10,27 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/platform.css?v=12" />
+    <link rel="stylesheet" href="assets/css/platform.css?v=13" />
     <script>
       document.documentElement.classList.add("js");
       (function () {
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var seen = false;
         try {
-          seen = window.sessionStorage.getItem("explore-lampung:video-intro-seen") === "1";
+          seen = window.sessionStorage.getItem("explore-lampung:brand-intro-seen") === "1";
         } catch (error) {
           seen = false;
         }
-        if (!reduced && !seen) document.documentElement.dataset.videoIntro = "pending";
+        if (!reduced && !seen) document.documentElement.dataset.brandIntro = "pending";
       })();
     </script>
   </head>
   <body>
-    <section class="video-intro" id="video-intro" role="dialog" aria-modal="true" aria-label="Explore Lampung video introduction">
-      <video class="video-intro__video" data-video-intro playsinline preload="auto" aria-hidden="true">
-        <source src="assets/videos/lampung-opening.mp4" type="video/mp4" />
-        <source src="assets/videos/lampung-opening.original.mp4" type="video/mp4" />
-      </video>
+    <section class="brand-intro" id="brand-intro" aria-hidden="true">
+      <div class="brand-intro__stage">
+        <span class="brand-intro__orbit"></span>
+        <img class="brand-intro__mark" src="assets/img/jelajah-lampung-icon.png?v=2" width="180" height="180" alt="" />
+      </div>
     </section>
 
     <a class="skip-link" href="#main">Skip to content</a>
@@ -165,10 +165,10 @@
     <script src="assets/js/platform-data.js?v=3" defer></script>
     <script src="assets/js/platform.js?v=7" defer></script>
     <script src="assets/js/platform-motion.js" defer></script>
-    <script src="assets/js/features/video-intro.js?v=3" defer></script>
+    <script src="assets/js/features/brand-intro.js?v=1" defer></script>
     <script>
       window.addEventListener("DOMContentLoaded", function () {
-        window.EL_APP.initVideoIntro();
+        window.EL_APP.initBrandIntro();
       });
     </script>
   </body>

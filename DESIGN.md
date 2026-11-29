@@ -10,9 +10,10 @@ The primary destinations are separate pages: Home, Explore, Plan, Passport, and 
 On phones, the five destinations stay available in a fixed bottom navigation with safe-area
 space reserved below the content. Destination guides remain individual static pages.
 
-The homepage keeps the supplied opening video, then focuses on a destination search,
-four feature links, one featured place, and a short set of recommendations. It does not
-repeat the full destination, culture, event, and business catalogues.
+The homepage opens with a short CSS animation of the existing Jelajah Lampung mark, then
+focuses on a destination search, four feature links, one featured place, and a short set
+of recommendations. It does not repeat the full destination, culture, event, and business
+catalogues.
 
 Lampung Journey Lab stores editable trip drafts in local storage. Its matching uses
 interest, duration, and selected destinations only. Distance, travel time, route order,
@@ -58,7 +59,7 @@ sits at 17px with 1.65 line height for a phone screen.
 ## Composition, feature by feature
 
 - **Navigation** — five separate feature routes, with a fixed five-item bottom bar on phones and horizontal navigation on wider screens. Destination guides use the same route set.
-- **Opening video** — the supplied video intro is retained. The homepage hero uses existing destination photography after the intro.
+- **Opening animation** — a one-time logo reveal and orbit frame the existing Lampung mark, then a short black handoff leads into the homepage. CSS motion avoids native video controls and autoplay dependence on phones; reduced-motion preferences skip the intro.
 - **Homepage** — editorial hero, featured-place link, destination search, four direct feature links, one featured destination, a short recommendation set, and a concise footer.
 - **Explore** — asymmetric destination photography, category/search controls, short experience stories, and destination controls paired with Google Maps for location orientation.
 - **Journey Lab** — a photographic introduction leads into a four-step itinerary builder. The result remains editable; route order and travel times are not optimized or verified.
