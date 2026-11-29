@@ -1,0 +1,122 @@
+@keyframes page-enter {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes header-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logo-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-background-enter {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-image-enter {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-copy-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js body {
+    animation: page-enter 320ms ease-out both;
+  }
+
+  .js .site-header {
+    animation: header-enter 520ms var(--ease) both;
+  }
+
+  .js .site-header .brand {
+    animation: logo-enter 520ms 100ms var(--ease) both;
+  }
+
+  .js .hero__background {
+    animation: hero-background-enter 1150ms ease-out both;
+  }
+
+  .js .hero__video {
+    animation: hero-image-enter 1300ms var(--ease) both;
+  }
+
+  .js .hero__eyebrow {
+    animation: hero-copy-enter 460ms 120ms var(--ease) both;
+  }
+
+  .js #hero-title {
+    animation: hero-copy-enter 520ms 260ms var(--ease) both;
+  }
+
+  .js .hero__sub {
+    animation: hero-copy-enter 480ms 400ms var(--ease) both;
+  }
+
+  .js .hero__desc {
+    animation: hero-copy-enter 480ms 540ms var(--ease) both;
+  }
+
+  .js .hero__actions {
+    animation: hero-copy-enter 480ms 680ms var(--ease) both;
+  }
+}
+
+/* Scroll reveal: each target is observed once, then stays visible. */
+
+.js :where([data-reveal]) {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 620ms var(--ease), transform 620ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+
+.js :where([data-reveal].is-revealed) {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,249 @@
+.dest-card__extra {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.dest-card__extra strong {
+  color: var(--ink);
+}
+
+.benefits {
+  background: var(--cream-dim);
+}
+
+.benefits__intro {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 62ch;
+  margin-bottom: var(--s-6);
+}
+
+.benefits__intro .section__title {
+  max-width: 19ch;
+}
+
+.benefit-list {
+  display: grid;
+  gap: var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit-item {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: var(--s-4);
+  min-width: 0;
+  padding-bottom: var(--s-5);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.benefit-item:last-child {
+  border-bottom: 0;
+}
+
+.benefit-item:nth-child(even) .benefit-item__copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.benefit-item:nth-child(even) .benefit-item__media {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.benefit-item__number {
+  align-self: start;
+  padding-top: 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--ocean);
+}
+
+.benefit-item__media {
+  aspect-ratio: 4 / 3;
+}
+
+.benefit-item__copy {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.benefit-item__copy h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+}
+
+.benefit-item__copy p {
+  max-width: 46ch;
+  color: var(--ink-soft);
+}
+
+.travel-guide__grid {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.travel-guide__lead {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+}
+
+.travel-guide__lead .section__title {
+  max-width: 15ch;
+}
+
+.travel-guide__photo {
+  aspect-ratio: 4 / 3;
+  margin-top: var(--s-2);
+  border-radius: 24px;
+}
+
+.travel-guide__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: guide;
+}
+
+.travel-guide__list li {
+  position: relative;
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4) 0 var(--s-4) 2.6rem;
+  border-top: 1px solid var(--line-strong);
+  counter-increment: guide;
+}
+
+.travel-guide__list li::before {
+  content: counter(guide, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: var(--s-4);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ocean);
+}
+
+.travel-guide__list h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.travel-guide__list p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.package-note {
+  background: var(--white);
+}
+
+.package-note__grid {
+  display: grid;
+  gap: var(--s-5);
+  align-items: center;
+}
+
+.package-note__grid .section__head {
+  margin: 0;
+}
+
+.package-note__state {
+  display: grid;
+  gap: var(--s-3);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--cream);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+}
+
+.package-note__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.package-note__state h3 {
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+}
+
+.package-note__state > p:not(.package-note__label) {
+  max-width: 52ch;
+  color: var(--ink-soft);
+}
+
+.package-note__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+
+.event-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-block: var(--s-4);
+  border-block: 1px solid var(--line-strong);
+}
+
+.event-empty p {
+  max-width: 54ch;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 800px) {
+  .travel-guide__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2.5rem, 7vw, 6rem);
+  }
+
+  .package-note__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 0.85fr);
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+}
+
+@media (max-width: 680px) {
+  .benefit-item {
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--s-3);
+  }
+
+  .benefit-item__copy,
+  .benefit-item__media,
+  .benefit-item:nth-child(even) .benefit-item__copy,
+  .benefit-item:nth-child(even) .benefit-item__media {
+    grid-column: 2;
+    grid-row: auto;
+  }
+
+  .benefit-item__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .benefit-item__copy {
+    min-width: 0;
+    padding-bottom: var(--s-2);
+  }
+
+  .event-empty {
+    align-items: flex-start;
+  }
+
+  .package-note__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Local Connect | Explore Lampung</title>
+    <meta name="description" content="Browse Lampung food, coffee, craft, lodging, guide, and tour-operator categories." />
+    <meta name="theme-color" content="#faf8f1" />
+    <link rel="icon" type="image/png" href="../assets/img/jelajah-lampung-icon.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/platform.css?v=9" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="platform-header">
+      <a class="platform-brand" href="../index.html" aria-label="Explore Lampung home"><img src="../assets/img/jelajah-lampung-icon.png?v=2" width="42" height="42" alt="" /><span class="platform-brand__text"><span class="platform-brand__name">Explore Lampung</span><span class="platform-brand__tag">A smart way to experience Lampung</span></span></a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../explore/index.html">Explore</a><a href="../plan/index.html">Plan</a><a href="../passport/index.html">Passport</a><a href="index.html" aria-current="page">Local</a></nav>
+      <a class="header-action" href="../plan/index.html">Plan with local stops</a>
+    </header>
+    <nav class="mobile-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a><a href="../explore/index.html">Explore</a><a href="../plan/index.html">Plan</a><a href="../passport/index.html">Passport</a><a href="index.html" aria-current="page">Local</a>
+    </nav>
+    <main id="main" data-page="local">
+      <section class="page-intro page-width" data-reveal>
+        <p class="eyebrow">Local Connect</p>
+        <div class="page-intro__row">
+          <div><h1>Meet Lampung through local work.</h1><p class="page-intro__copy">Browse local food, coffee, crafts, stays, guides, and tour services connected to a trip around Lampung.</p></div>
+          <p class="page-intro__aside">The directory has no verified seller profiles yet. Product examples below show local categories, not an available shop, price, booking, or recommendation.</p>
+        </div>
+      </section>
+      <section class="page-width local-directory" data-reveal>
+        <div class="local-note"><p><strong>Seller information is not available yet.</strong> Business names, contacts, prices, reviews, and booking links will appear only when verified information is added.</p></div>
+        <form class="search-panel" role="search" onsubmit="return false">
+          <div class="field"><label for="local-search">Search local categories</label><input id="local-search" type="search" placeholder="Coffee, crafts, food" autocomplete="off"></div>
+          <span class="muted">Examples, not vendor listings.</span>
+        </form>
+        <div class="filter-row" id="local-filter" aria-label="Filter local categories">
+          <button type="button" class="filter-chip" data-local-category="All" aria-pressed="true">All categories</button>
+          <button type="button" class="filter-chip" data-local-category="Local Food" aria-pressed="false">Local Food</button>
+          <button type="button" class="filter-chip" data-local-category="Coffee &amp; Culinary" aria-pressed="false">Coffee &amp; Culinary</button>
+          <button type="button" class="filter-chip" data-local-category="Handmade Crafts" aria-pressed="false">Handmade Crafts</button>
+          <button type="button" class="filter-chip" data-local-category="Homestay" aria-pressed="false">Homestay</button>
+          <button type="button" class="filter-chip" data-local-category="Local Guides" aria-pressed="false">Local Guides</button>
+          <button type="button" class="filter-chip" data-local-category="Tour Operators" aria-pressed="false">Tour Operators</button>
+          <button type="button" class="filter-chip" data-local-category="Souvenirs" aria-pressed="false">Souvenirs</button>
+        </div>
+        <p class="result-line" id="local-result-count" aria-live="polite"></p>
+        <div class="local-grid" id="local-results"></div>
+      </section>
+      <section class="experience-strip"><div class="page-width experience-strip__inner"><div><p class="eyebrow" style="color:#f4c76d">Plan with local context</p><h2>Leave room for the people behind the place.</h2><p>Your itinerary can highlight local food, stays, guides, and boat services to confirm directly before travel.</p></div><a class="button button--gold" href="../plan/index.html">Add a local-minded trip</a></div></section>
+    </main>
+    <footer class="platform-footer"><p>Seller identities and service availability are not listed until verified.</p><a href="../explore/index.html">Explore destinations</a></footer>
+    <script src="../assets/js/destination-data.js" defer></script><script src="../assets/js/data.js" defer></script><script src="../assets/js/platform-data.js?v=3" defer></script>        <script src="../assets/js/platform.js?v=5" defer></script><script src="../assets/js/platform-motion.js" defer></script>
+  </body>
+</html>

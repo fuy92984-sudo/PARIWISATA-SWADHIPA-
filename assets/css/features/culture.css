@@ -1,0 +1,113 @@
+.budaya {
+  background: var(--white);
+}
+
+.budaya__grid {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.budaya__lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.budaya__lead .media {
+  aspect-ratio: 16 / 10;
+}
+
+.budaya__lead-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+}
+
+.budaya__lead-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.budaya__lead-title a:hover {
+  color: var(--teal);
+}
+
+.budaya__lead-desc {
+  max-width: 52ch;
+  color: var(--ink-soft);
+}
+
+.budaya__index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  align-content: start;
+}
+
+.art-item {
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Items that carry a photo get a thumb column; the rest stay a single block, so
+   the index keeps one rhythm without forcing every entry into the same shape. */
+.art-item--with-thumb {
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: start;
+}
+
+.art-item__thumb {
+  width: 72px;
+  height: 72px;
+}
+
+.about__media {
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--s-5);
+}
+
+.art-item:first-child {
+  border-top-color: var(--line-strong);
+}
+
+.art-item__title {
+  margin: 0 0 0.3rem;
+  font-size: 1.1rem;
+}
+
+.art-item__title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.art-item__title a:hover {
+  color: var(--teal);
+}
+
+.art-item__desc {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+
+.ledger-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+@media (min-width: 880px) {
+  .budaya__grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+}

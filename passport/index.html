@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lampung Travel Passport | Explore Lampung</title>
+    <meta name="description" content="Keep a personal record of Lampung places, visit dates, notes, and memories." />
+    <meta name="theme-color" content="#faf8f1" />
+    <link rel="icon" type="image/png" href="../assets/img/jelajah-lampung-icon.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/platform.css?v=9" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="platform-header">
+      <a class="platform-brand" href="../index.html" aria-label="Explore Lampung home"><img src="../assets/img/jelajah-lampung-icon.png?v=2" width="42" height="42" alt="" /><span class="platform-brand__text"><span class="platform-brand__name">Explore Lampung</span><span class="platform-brand__tag">A smart way to experience Lampung</span></span></a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../explore/index.html">Explore</a><a href="../plan/index.html">Plan</a><a href="index.html" aria-current="page">Passport</a><a href="../local/index.html">Local</a></nav>
+      <a class="header-action" href="../explore/index.html">Find a destination</a>
+    </header>
+    <nav class="mobile-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a><a href="../explore/index.html">Explore</a><a href="../plan/index.html">Plan</a><a href="index.html" aria-current="page">Passport</a><a href="../local/index.html">Local</a>
+    </nav>
+    <main id="main" data-page="passport">
+      <section class="page-intro page-width" data-reveal>
+        <p class="eyebrow">Lampung Travel Passport</p>
+        <div class="page-intro__row">
+          <div><h1>Collect places. Keep memories.</h1><p class="page-intro__copy">Add destinations you have visited, keep a note or photo, and collect a personal digital stamp for each place.</p></div>
+          <p class="page-intro__aside">Visit records are personal and unverified. A saved stamp does not confirm your location or access to a destination.</p>
+        </div>
+      </section>
+      <section class="page-width passport-layout" data-reveal>
+        <div>
+          <article class="passport-card">
+            <div class="passport-card__top"><div><p class="eyebrow" style="color:#f4c76d">Lampung Travel Passport</p><p id="passport-display-name">Your travel passport</p></div><span class="passport-card__monogram" aria-hidden="true">EL</span></div>
+            <h2>Places you have marked.</h2>
+            <p class="passport-card__meta"><span class="passport-card__total" id="stamp-total">0</span> personal destination stamps</p>
+            <p class="passport-card__meta" id="passport-categories">No categories collected yet</p>
+          </article>
+          <section class="passport-panel" style="margin-top:1rem" aria-labelledby="achievement-title">
+            <p class="eyebrow">Milestones</p><h2 id="achievement-title">Achievements</h2>
+            <ul class="achievement-list" id="passport-achievements"></ul>
+          </section>
+          <section class="passport-panel" style="margin-top:1rem" aria-labelledby="stamp-title">
+            <div class="section-heading"><div><p class="eyebrow">Travel history</p><h2 id="stamp-title">Your stamps</h2></div><button class="button button--small button--quiet" id="share-recap" type="button">Share recap</button></div>
+            <div class="recap-card"><h3>Travel recap</h3><p id="passport-recap">Your recorded destinations will appear here.</p></div>
+            <p class="status-message" id="passport-status" aria-live="polite"></p>
+            <div class="stamp-list" id="passport-stamps"></div>
+          </section>
+        </div>
+        <aside class="passport-panel" aria-labelledby="add-visit-title">
+          <p class="eyebrow">Keep a memory</p><h2 id="add-visit-title">Add a destination stamp</h2>
+          <form id="visit-form">
+            <div class="form-field"><label for="visit-destination">Destination</label><select id="visit-destination" required><option value="">Choose a destination</option><option value="pahawang">Pulau Pahawang</option><option value="kiluan">Teluk Kiluan</option><option value="way-kambas">Taman Nasional Way Kambas</option><option value="siger">Menara Siger</option><option value="gigi-hiu">Pantai Gigi Hiu</option><option value="ranau">Danau Ranau</option><option value="mutun">Pantai Mutun</option><option value="krakatau">Gunung Anak Krakatau</option></select></div>
+            <div class="form-field"><label for="visit-date">Visit date</label><input id="visit-date" type="date" required></div>
+            <div class="form-field"><label for="visit-note">Personal note</label><textarea id="visit-note" rows="3" maxlength="500" placeholder="A moment you want to remember"></textarea></div>
+            <div class="form-field"><label for="visit-photo">Memory photo, optional</label><input id="visit-photo" type="file" accept="image/*"><span class="muted" style="font-size:.72rem">Images up to 1 MB are saved in this browser.</span></div>
+            <button class="button" type="submit" style="width:100%;margin-top:.8rem">Save visit stamp</button>
+          </form>
+          <hr style="border:0;border-top:1px solid var(--platform-line);margin:1.3rem 0">
+          <form id="profile-form">
+            <div class="form-field"><label for="passport-name">Profile name, optional</label><input id="passport-name" type="text" maxlength="60" placeholder="Add a name for your passport"></div>
+            <button class="button button--quiet button--small" type="submit">Save profile name</button>
+          </form>
+        </aside>
+      </section>
+    </main>
+    <footer class="platform-footer"><p>Passport entries stay in this browser. Keep a separate copy of photos you want to preserve.</p><a href="../explore/index.html">Find your next destination</a></footer>
+    <script src="../assets/js/destination-data.js" defer></script><script src="../assets/js/data.js" defer></script><script src="../assets/js/platform-data.js?v=3" defer></script>        <script src="../assets/js/platform.js?v=5" defer></script><script src="../assets/js/platform-motion.js" defer></script>
+  </body>
+</html>

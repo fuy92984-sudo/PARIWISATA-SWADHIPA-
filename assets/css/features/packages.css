@@ -1,0 +1,165 @@
+.pkg-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-5);
+}
+
+.pkg-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  transition: border-color 220ms var(--ease), transform 220ms var(--ease);
+}
+
+.pkg-card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.pkg-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 620ms var(--ease);
+}
+
+.pkg-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  min-width: 0;
+}
+
+.pkg-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.pkg-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.pkg-card__title {
+  margin: 0;
+}
+
+.pkg-card__title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pkg-card__title a:hover {
+  color: var(--teal);
+}
+
+.pkg-card__desc {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.pkg-card__includes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.pkg-card__includes li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pkg-card__includes li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pkg-card__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-top: auto;
+}
+
+.pkg-card__price {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.pkg-card__price strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.pkg-card__price span {
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+}
+
+.pkg-card__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.pkg-card__actions .btn {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 0.4rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.pkg-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.pkg-card:hover .pkg-card__media img {
+  transform: scale(1.03);
+}
+
+@media (min-width: 560px) {
+  .pkg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .pkg-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1180px) {
+  .pkg-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
