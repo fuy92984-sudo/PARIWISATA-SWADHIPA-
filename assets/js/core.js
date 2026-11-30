@@ -35,7 +35,8 @@
     if (parts.length !== 3) return value;
     var date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
     if (isNaN(date.getTime())) return value;
-    return new Intl.DateTimeFormat("id-ID", {
+    var locale = window.EL_I18N ? window.EL_I18N.getLocale() : document.documentElement.lang;
+    return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "id-ID", {
       day: "numeric",
       month: "long",
       year: "numeric",

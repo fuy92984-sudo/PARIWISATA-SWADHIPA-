@@ -951,3 +951,90 @@ button, .button, .btn {
     transition-duration: 0.001ms;
   }
 }
+
+.language-switch {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border: 1px solid #103c52;
+  border-radius: 4px;
+  color: #103c52;
+  background: #faf8f1;
+}
+
+.language-switch button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.35rem;
+  border: 0;
+  border-radius: 2px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, transform 100ms ease;
+}
+
+.language-switch button:hover {
+  color: #103c52;
+  background: #e6bb65;
+}
+
+.language-switch button[aria-pressed="true"] {
+  color: #faf8f1;
+  background: #103c52;
+}
+
+.language-switch button:active {
+  transform: translateY(1px);
+}
+
+.language-switch button:focus-visible {
+  outline: 3px solid #103c52;
+  outline-offset: 2px;
+}
+
+.language-switch__status {
+  position: absolute;
+  z-index: 25;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  width: max-content;
+  max-width: min(18rem, 80vw);
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #103c52;
+  border-radius: 4px;
+  color: #103c52;
+  background: #faf8f1;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  box-shadow: 0 3px 10px rgba(10, 35, 45, 0.12);
+}
+
+.language-switch__status[hidden] {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .platform-header {
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 370px) {
+  .platform-brand__tag {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .language-switch button {
+    transition-duration: 0.001ms;
+  }
+}

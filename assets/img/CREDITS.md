@@ -26,6 +26,15 @@ and licensing metadata have not been independently verified.
 | `keripik.jpg` | Keripik pisang | [Keripik Pisang, Marning, Keripik Singkong.jpg](https://commons.wikimedia.org/wiki/File:Keripik_Pisang,_Marning,_Keripik_Singkong.jpg) |
 | `kopi.jpg` | Kopi Lampung | [Kopi luwak pekonan - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Kopi_luwak_pekonan_-_panoramio.jpg) |
 
+## Other user-provided photo
+
+The original source and licensing information have not been independently verified.
+
+| Local file | Used for | Provided source |
+| --- | --- | --- |
+| `bersnorkeling-ria-dan.jpg` | Explore activity ideas, Pulau Pahawang | User-provided file |
+| `teluk-kiluan-explore.jpg` | Explore activity ideas, Teluk Kiluan | User-provided file |
+
 ## Foto dari Google Drive
 
 | Local file | Used for | Original Drive file |

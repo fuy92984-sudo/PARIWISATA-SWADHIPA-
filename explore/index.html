@@ -164,6 +164,29 @@
         }
       }
 
+      main > section[aria-labelledby="experience-ideas-title"] .local-card--pahawang > img {
+        aspect-ratio: 446 / 450;
+      }
+
+      main > section[aria-labelledby="experience-ideas-title"] .local-card--teluk > img {
+        max-width: 399px;
+        aspect-ratio: 399 / 501;
+      }
+
+      @media (min-width: 901px) {
+        main > section[aria-labelledby="experience-ideas-title"] .local-card > img {
+          max-width: 720px;
+        }
+
+        main > section[aria-labelledby="experience-ideas-title"] .local-card--pahawang > img {
+          max-width: 446px;
+        }
+
+        main > section[aria-labelledby="experience-ideas-title"] article.local-card--teluk > img {
+          max-width: 399px;
+        }
+      }
+
       .map-panel {
         display: grid;
         grid-template-rows: minmax(330px, 1fr);
@@ -231,8 +254,8 @@
           <p class="page-intro__aside">These activities come from destination guides. Access and availability are not confirmed.</p>
         </div>
         <div class="destination-grid">
-          <article class="local-card"><img src="../assets/img/pahawang-snorkel.jpg" width="720" height="500" loading="lazy" decoding="async" alt="Snorkelling experience near Pulau Pahawang"><div><p class="eyebrow">Pulau Pahawang</p><h3>Snorkelling and island visits</h3><p>Ask local operators about sea conditions and the areas where swimming is allowed.</p><a class="text-link" href="../destinations/pulau-pahawang.html">Read destination guide</a></div></article>
-          <article class="local-card"><img src="../assets/img/teluk-kiluan-trip.jpg" width="720" height="500" loading="lazy" decoding="async" alt="Boat trip near Teluk Kiluan"><div><p class="eyebrow">Teluk Kiluan</p><h3>Observe coastal wildlife</h3><p>Wildlife sightings are not guaranteed. Keep a respectful distance and follow local guidance.</p><a class="text-link" href="../destinations/teluk-kiluan.html">Read destination guide</a></div></article>
+          <article class="local-card local-card--pahawang"><img src="../assets/img/bersnorkeling-ria-dan.jpg" width="446" height="450" loading="lazy" decoding="async" alt="A snorkeler above the underwater Taman Nemo Lampung sign"><div><p class="eyebrow">Pulau Pahawang</p><h3>Snorkelling and island visits</h3><p>Ask local operators about sea conditions and the areas where swimming is allowed.</p><a class="text-link" href="../destinations/pulau-pahawang.html">Read destination guide</a></div></article>
+          <article class="local-card local-card--teluk"><img src="../assets/img/teluk-kiluan-explore.jpg" width="399" height="501" loading="lazy" decoding="async" alt="Teluk Kiluan beach with boats and the words Explore Teluk Kiluan"><div><p class="eyebrow">Teluk Kiluan</p><h3>Observe coastal wildlife</h3><p>Wildlife sightings are not guaranteed. Keep a respectful distance and follow local guidance.</p><a class="text-link" href="../destinations/teluk-kiluan.html">Read destination guide</a></div></article>
           <article class="local-card"><img src="../assets/img/way-kambas-senja.jpg" width="720" height="500" loading="lazy" decoding="async" alt="Natural landscape near Way Kambas"><div><p class="eyebrow">Way Kambas</p><h3>Learn about conservation</h3><p>Permits, activities, and public access depend on current park rules.</p><a class="text-link" href="../destinations/taman-nasional-way-kambas.html">Read destination guide</a></div></article>
         </div>
       </section>
@@ -350,5 +373,7 @@
         render();
       });
     </script>
+    <script src="../assets/js/translation-content.js?v=1" defer></script>
+    <script src="../assets/js/i18n.js?v=1" defer></script>
   </body>
 </html>
